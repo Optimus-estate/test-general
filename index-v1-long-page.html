@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Партнёрская программа Optimus Estate — недвижимость в Болгарии</title>
+<meta name="description" content="Партнёрская программа Optimus Estate: объекты на побережье Болгарии, прайсы, презентации, сопровождение сделки и услуги для клиентов."/>
+<meta name="robots" content="noindex,nofollow"/><!-- тестовая версия: убрать при публикации -->
+<link rel="alternate" hreflang="bg" href="https://optimus-estate.github.io/general-bg/"/>
+<link rel="alternate" hreflang="en" href="https://optimus-estate.github.io/general-en/"/>
+<link rel="alternate" hreflang="pl" href="https://optimus-estate.github.io/general-pl/"/>
+<link rel="alternate" hreflang="de" href="https://optimus-estate.github.io/general-de/"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#192B49; --cream:#F8F6F2; --white:#fff; --text:#263244; --muted:#586579; --line:#E5E8ED;
+  --accent:#C9A354;            /* главный акцент по ТЗ. Серебристый вариант: добавьте ?accent=silver к адресу */
+  --accent-ink:#192B49;        /* цвет текста на акцентной кнопке */
+  --hh:72px;                   /* высота шапки */
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',Arial,sans-serif;
+}
+:root[data-accent="silver"]{--accent:#A9B6C8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 12px)}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--text);background:var(--cream);-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+ul{list-style:none}
+button,select,summary{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2F6FDE;outline-offset:2px;border-radius:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+
+/* ── кнопки ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:8px;font-weight:700;font-size:16px;line-height:1.2;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background-color .18s,border-color .18s,color .18s,transform .18s;text-align:center}
+.btn-gold{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn-gold:hover{filter:brightness(.94)}
+.btn-navy{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-navy:hover{background:#243A5E}
+.btn-line{background:transparent;color:var(--navy);border-color:#9AA6B8}
+.btn-line:hover{border-color:var(--navy);background:#fff}
+.btn-line-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-line-w:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.btn-sm{min-height:44px;padding:9px 18px;font-size:15px}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;font-size:16px;text-decoration:none;color:inherit;border-bottom:0}
+.tlink:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* ── шапка ── */
+.hdr{position:sticky;top:0;z-index:50;height:var(--hh);background:#fff;border-bottom:1px solid var(--line)}
+.hdr .wrap{height:100%;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;flex-shrink:0}
+.logo img{height:38px;width:auto}
+.nav{display:flex;align-items:center;gap:6px;margin:0 auto}
+.nav a,.nav .sub-btn{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border-radius:8px;font-size:15px;font-weight:600;color:var(--navy);text-decoration:none;background:none;border:0;cursor:pointer}
+.nav a:hover,.nav .sub-btn:hover{background:var(--cream)}
+.has-sub{position:relative}
+.sub-btn::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:4px}
+.sub{display:none;position:absolute;top:100%;left:0;min-width:240px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(25,43,73,.12)}
+.has-sub:hover .sub,.has-sub.open .sub,.has-sub:focus-within .sub{display:block}
+.sub{width:max-content}
+.sub a{display:flex;width:100%;white-space:nowrap}
+.hdr-r{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.lang{position:relative}
+.lang summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-weight:700;font-size:15px;color:var(--navy);cursor:pointer;background:#fff}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.lang ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(25,43,73,.12)}
+.lang li a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:var(--navy);white-space:nowrap}
+.lang li a:hover{background:var(--cream)}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;background:var(--navy);border-radius:2px;position:relative;transition:transform .18s,opacity .18s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded="true"] span{background:transparent}
+.burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+.price-m{display:none}
+
+/* ── первый экран ── */
+.hero{position:relative;background:var(--navy);color:#fff}
+.hero-photo{position:absolute;inset:0;background:url('img/hero.jpg') 50% 22%/cover no-repeat}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,43,73,.94) 0,rgba(25,43,73,.84) 34%,rgba(25,43,73,.38) 62%,rgba(25,43,73,0) 100%)}
+.hero .wrap{position:relative;padding-top:72px;padding-bottom:72px}
+.hero-body{max-width:640px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1.05;margin-top:14px;letter-spacing:-.005em}
+.hero-lead{margin-top:20px;font-size:18px;line-height:1.55;color:#E7ECF4;max-width:560px}
+.hero-note{margin-top:14px;font-size:16px;font-weight:600;color:#fff;padding-left:14px;border-left:3px solid var(--accent);max-width:520px}
+.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:30px}
+.hero-act .tlink{color:#fff}
+.hero-fig{display:none}
+
+/* ── секции ── */
+.sec{padding:76px 0}
+.sec.white{background:#fff}
+h2{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.1;color:var(--navy)}
+.sec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.sec-top p{margin-top:8px;color:var(--muted)}
+.lead{color:var(--muted);margin-top:10px;max-width:640px}
+
+/* преимущества */
+.adv{background:#fff;border-bottom:1px solid var(--line)}
+.adv .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-top:40px;padding-bottom:40px}
+.adv-i{padding:0 32px;border-left:1px solid var(--line)}
+.adv-i:first-child{padding-left:0;border-left:0}
+.adv-i:last-child{padding-right:0}
+.ico{width:32px;height:32px;fill:none;stroke:var(--navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.adv-i h3{font-size:18px;font-weight:700;color:var(--navy);margin-top:14px;line-height:1.3}
+.adv-i p{font-size:15px;color:var(--muted);margin-top:6px}
+
+/* каталог */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#E9ECF1}
+.cb{display:flex;flex-direction:column;flex:1;padding:22px 22px 22px}
+.card h3{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.1;color:var(--navy)}
+.loc{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--muted);margin-top:6px}
+.loc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;flex-shrink:0}
+.type{font-size:16px;margin-top:10px}
+.terms{margin-top:16px;border-top:1px solid var(--line)}
+.terms div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.terms dt{color:var(--muted)}
+.terms dd{font-weight:700;color:var(--navy);text-align:right}
+.terms .comm dd{background:#F3EEDF;padding:3px 10px;border-radius:6px}
+:root[data-accent="silver"] .terms .comm dd{background:#EDF1F7}
+.svc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.svc a{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border:1px solid #CBD2DD;border-radius:999px;font-size:14px;font-weight:600;color:var(--navy);text-decoration:none;background:#fff}
+.svc a:hover{border-color:var(--navy)}
+.acts{margin-top:auto;padding-top:20px}
+.acts-row{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.acts-row .btn{white-space:nowrap;padding-left:14px;padding-right:14px}
+.acts-row.one{grid-template-columns:1fr}
+.ig-row{min-height:44px;display:flex;align-items:center;margin-top:4px}
+.ig-row a{font-size:15px;font-weight:700;color:var(--navy);text-decoration:none}
+.ig-row a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* как работаем */
+.stages{border-top:1px solid var(--line)}
+.stage{display:grid;grid-template-columns:240px 1fr 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.st-h{display:flex;align-items:baseline;gap:14px}
+.st-n{font-family:var(--serif);font-size:38px;font-weight:700;color:var(--accent);line-height:1}
+:root:not([data-accent="silver"]) .st-n{color:#B58A2E}
+.st-t{font-size:20px;font-weight:700;color:var(--navy);line-height:1.25}
+.who{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--cream);color:var(--navy);margin-bottom:8px}
+.who.o{background:var(--navy);color:#fff}
+.role p{font-size:16px}
+.after{margin-top:28px;padding:20px 24px;background:var(--cream);border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.after p{font-weight:600;color:var(--navy);max-width:640px}
+
+/* комиссия */
+.faq{margin-top:56px;display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start}
+.faq-l h2{font-size:36px}
+.faq-l .btn{margin-top:22px}
+details.q{border-bottom:1px solid var(--line)}
+details.q:first-child{border-top:1px solid var(--line)}
+details.q summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;font-weight:700;color:var(--navy);cursor:pointer;font-size:18px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";font-size:26px;font-weight:500;line-height:1;flex-shrink:0}
+details.q[open] summary::after{content:"–"}
+details.q p{padding:0 0 18px;max-width:640px}
+
+/* услуги */
+.svc-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.reno{display:grid;grid-template-columns:1.05fr 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:34px}
+.reno-img{position:relative;min-height:380px}
+.reno-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;left:14px;bottom:14px;background:rgba(25,43,73,.82);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px}
+.reno-t{padding:44px 44px;display:flex;flex-direction:column;justify-content:center}
+.reno-t h3{font-family:var(--serif);font-size:38px;line-height:1.1;font-weight:600;color:var(--navy)}
+.reno-t p{margin-top:14px}
+.reno-t .btn{margin-top:26px;align-self:flex-start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.sv{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.sv .im{position:relative}
+.sv .im img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.sv-b{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+.sv-b h3{font-family:var(--serif);font-size:32px;line-height:1.1;font-weight:600;color:var(--navy)}
+.sv-b p{margin-top:12px}
+.sv-b .tlink{margin-top:auto;padding-top:14px;color:var(--navy)}
+
+/* материалы */
+.mat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 28px}
+.mat-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px}
+.mat label{display:block;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.mat select{min-height:48px;min-width:260px;padding:0 40px 0 14px;border:1.5px solid #9AA6B8;border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23192B49' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;-webkit-appearance:none;font-weight:600;color:var(--navy);cursor:pointer}
+.mat-act{display:flex;flex-wrap:wrap;gap:10px}
+.mat-sep{flex:1}
+.warn{margin-top:18px;font-size:15px;color:var(--muted);padding-left:14px;border-left:3px solid var(--accent)}
+
+/* контакты */
+.contacts{background:var(--navy);color:#fff}
+.contacts h2{color:#fff}
+.contacts .lead{color:#D5DCE8}
+.c-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start}
+.c-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.c-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:26px 28px}
+.c-box:focus{outline:3px solid var(--accent);outline-offset:3px}
+.c-box h3{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C7D0DE}
+.staff li{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.staff li:last-child{border-bottom:0}
+.staff b{font-size:19px;font-weight:700}
+.staff a{display:inline-flex;align-items:center;min-height:44px;font-size:19px;font-weight:700;color:#fff;text-decoration:none}
+.staff a:hover{text-decoration:underline;text-underline-offset:4px}
+.c-more{margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:2px}
+.c-more .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:44px}
+.c-more .k{font-size:15px;color:#C7D0DE;min-width:64px}
+.c-more a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px;word-break:break-word}
+.copy{min-height:36px;padding:4px 12px;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:transparent;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.12)}
+.video{display:inline-flex;margin-top:18px;color:#fff;font-weight:700;text-underline-offset:4px;min-height:44px;align-items:center}
+.foot{background:#0F1C33;color:#B7C1D2;font-size:14px;padding:22px 0}
+.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot img{height:30px;width:auto}
+
+/* ── планшет ── */
+@media (max-width:1100px){
+  .nav a,.nav .sub-btn{padding:0 8px;font-size:14px}
+  .hdr .wrap{gap:12px}
+  .stage{grid-template-columns:200px 1fr 1fr;gap:20px}
+  .faq{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:48px}
+  .reno{grid-template-columns:1fr}
+  .reno-img{min-height:300px}
+  .c-grid{grid-template-columns:1fr;gap:32px}
+  .nav{display:none}
+  .burger{display:inline-flex}
+  .price-m{display:inline}
+  .price-d{display:none}
+  .hdr .wrap{justify-content:space-between}
+  .hdr-r{margin-left:auto}
+  .nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:var(--hh);margin:0;padding:10px 20px 18px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(25,43,73,.12);max-height:calc(100vh - var(--hh));overflow:auto}
+  .nav.open a,.nav.open .sub-btn{width:100%;justify-content:flex-start;padding:0 8px;font-size:17px;min-height:48px}
+  .nav.open .sub-btn::after{display:none}
+  .nav.open .sub{display:block;position:static;width:auto;border:0;box-shadow:none;padding:0 0 4px 14px;min-width:0}
+  .nav.open .sub a{white-space:normal;font-size:16px;font-weight:500;min-height:44px}
+}
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr;gap:12px}
+  .adv .wrap{grid-template-columns:1fr;padding-top:28px;padding-bottom:28px;gap:0}
+  .adv-i,.adv-i:first-child,.adv-i:last-child{padding:18px 0;border-left:0;border-top:1px solid var(--line)}
+  .adv-i:first-child{border-top:0;padding-top:0}
+  .adv-i:last-child{padding-bottom:0}
+  .two{grid-template-columns:1fr}
+}
+/* ── телефон ── */
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  :root{--hh:64px}
+  .logo img{height:30px}
+  .hdr-r{gap:8px}
+  .hdr .btn-sm{padding:6px 12px;min-height:44px;font-size:15px}
+  .sec{padding:48px 0}
+  h2{font-size:32px}
+  .sec-top{margin-bottom:22px}
+  /* первый экран: текст на синем, фото ниже */
+  .hero-photo{display:none}
+  .hero .wrap{padding-top:36px;padding-bottom:28px}
+  .hero h1{font-size:38px}
+  .hero-lead{font-size:17px}
+  .hero-act{flex-direction:column;align-items:stretch;gap:10px}
+  .hero-act .btn{width:100%}
+  .hero-act .tlink{justify-content:center}
+  .hero-fig{display:block;position:relative}
+  .hero-fig img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+  .grid{grid-template-columns:1fr;gap:20px}
+  .cb{padding:20px}
+  .card h3{font-size:30px}
+  .acts-row{grid-template-columns:1fr}
+  .acts-row .btn{white-space:normal}
+  .ig-row:empty{display:none}
+  .stage{padding:20px 0}
+  .st-n{font-size:34px}
+  .after{padding:18px}
+  .reno-t{padding:26px 22px}
+  .reno-t h3{font-size:32px}
+  .reno-t .btn{align-self:stretch}
+  .reno-img{min-height:230px}
+  .sv-b{padding:22px}
+  .mat{padding:20px}
+  .mat-row{flex-direction:column;align-items:stretch}
+  .mat select{min-width:0;width:100%}
+  .mat-act{flex-direction:column}
+  .mat-act .btn{width:100%}
+  .c-act{flex-direction:column}
+  .c-act .btn{width:100%}
+  .c-box{padding:20px}
+}
+@media (max-width:380px){
+  .logo img{height:26px}
+  .hdr .btn-sm{padding:6px 10px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#objects">Перейти к объектам</a>
+
+<header class="hdr" id="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Optimus Estate — в начало страницы"><img src="img/logo.png" alt="Optimus Estate" width="178" height="38"/></a>
+    <nav class="nav" id="nav" aria-label="Разделы страницы">
+      <a href="#objects">Объекты</a>
+      <a href="#how">Сотрудничество</a>
+      <div class="has-sub" id="hasSub">
+        <button type="button" class="sub-btn" aria-expanded="false" aria-controls="subMenu" id="subBtn">Услуги</button>
+        <div class="sub" id="subMenu">
+          <a href="#renovation">Ремонт, дизайн и меблировка</a>
+          <a href="#management">Управление недвижимостью</a>
+          <a href="#rental">Гарантированная аренда</a>
+        </div>
+      </div>
+      <a href="#materials">Материалы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="hdr-r">
+      <details class="lang" id="lang">
+        <summary aria-label="Язык страницы: русский">RU</summary>
+        <ul>
+          <li><a href="https://optimus-estate.github.io/general-bg/" hreflang="bg" lang="bg">BG · Български</a></li>
+          <li><a href="https://optimus-estate.github.io/general-en/" hreflang="en" lang="en">EN · English</a></li>
+          <li><a href="https://optimus-estate.github.io/general-pl/" hreflang="pl" lang="pl">PL · Polski</a></li>
+          <li><a href="https://optimus-estate.github.io/general-de/" hreflang="de" lang="de">DE · Deutsch</a></li>
+        </ul>
+      </details>
+      <a class="btn btn-navy btn-sm" data-price href="#" target="_blank" rel="noopener noreferrer"><span class="price-d">Общий прайс</span><span class="price-m">Прайс</span></a>
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ══ Первый экран ══ -->
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-photo" role="img" aria-label="Закат над морем и комплекс вилл на побережье Болгарии"></div>
+  <div class="wrap">
+    <div class="hero-body">
+      <p class="eyebrow">Партнёрская программа Optimus Estate</p>
+      <h1 id="h1">Ваш партнёр по недвижимости в Болгарии</h1>
+      <p class="hero-lead">Вы привлекаете покупателей. Мы предоставляем материалы для рекламы, встречаем Ваших клиентов в Болгарии, организуем проживание и показы, сопровождаем сделку.</p>
+      <p class="hero-note">Работаем только через партнёров. При первом осмотре закрепляем клиента за Вами.</p>
+      <div class="hero-act">
+        <a class="btn btn-gold" href="#objects">Смотреть объекты</a>
+        <a class="btn btn-line-w" data-price href="#" target="_blank" rel="noopener noreferrer">Общий прайс ↗</a>
+        <a class="tlink" href="#how">Как мы работаем ↓</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-fig"><img src="img/hero.jpg" alt="Закат над морем и комплекс вилл на побережье Болгарии" width="1536" height="1024"/></div>
+</section>
+
+<!-- ══ Преимущества ══ -->
+<section class="adv" aria-label="Преимущества программы">
+  <div class="wrap">
+    <div class="adv-i">
+      <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="2"/><circle cx="12" cy="14" r="2.5"/><path d="M4 22l7-6 5 4 4-3 8 6"/></svg>
+      <h3>Материалы для рекламы</h3>
+      <p>Вы получаете фотографии, презентации и актуальные прайсы. Мы не размещаем наши предложения на открытых площадках и оставляем эту возможность партнёрам.</p>
+    </div>
+    <div class="adv-i">
+      <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="11" r="4"/><circle cx="23" cy="12" r="3"/><path d="M4 26c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M21 19.5c3.6 0 7 2.4 7 6.5"/></svg>
+      <h3>Команда на месте</h3>
+      <p>Поможем с подбором, встретим покупателя, организуем показы и юридическое сопровождение.</p>
+    </div>
+    <div class="adv-i">
+      <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10 4v7c0 6.3-4.2 10.6-10 13C10.2 25.6 6 21.3 6 15V8z"/><path d="M11.5 16l3.2 3.2 6-6.4"/></svg>
+      <h3>Комиссия партнёра</h3>
+      <p>В карточках указаны условия по каждому проекту. Мы гарантируем выплату согласованной комиссии.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Каталог ══ -->
+<section class="sec" id="objects" aria-labelledby="h-obj">
+  <div class="wrap">
+    <div class="sec-top">
+      <div><h2 id="h-obj">Объекты и прайсы</h2><p>Эксклюзивные проекты в лучших локациях побережья</p></div>
+      <a class="btn btn-navy" data-price href="#" target="_blank" rel="noopener noreferrer">Общий прайс ↗</a>
+    </div>
+    <div class="grid" id="catalog"></div>
+    <noscript><p style="margin-top:20px">Для просмотра каталога включите JavaScript или откройте <a href="https://airtable.com/app4flQF8p47DvF7v/shr9xS2MU8pricfTu">общий прайс</a>.</p></noscript>
+  </div>
+</section>
+
+<!-- ══ Как мы работаем ══ -->
+<section class="sec white" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="sec-top"><div><h2 id="h-how">Как мы работаем с партнёрами</h2><p>Пять этапов: что делаете Вы и что берём на себя мы</p></div></div>
+    <div class="stages">
+      <div class="stage"><div class="st-h"><span class="st-n">01</span><span class="st-t">Подготовка</span></div>
+        <div class="role"><span class="who">Вы</span><p>Выбираете предложения для своей аудитории</p></div>
+        <div class="role"><span class="who o">Optimus Estate</span><p>Предоставляем прайсы, фотографии и презентации</p></div></div>
+      <div class="stage"><div class="st-h"><span class="st-n">02</span><span class="st-t">Подбор</span></div>
+        <div class="role"><span class="who">Вы</span><p>Передаёте пожелания покупателя и бюджет</p></div>
+        <div class="role"><span class="who o">Optimus Estate</span><p>Подбираем варианты и уточняем наличие</p></div></div>
+      <div class="stage"><div class="st-h"><span class="st-n">03</span><span class="st-t">Приезд и показы</span></div>
+        <div class="role"><span class="who">Вы</span><p>Согласовываете даты с клиентом</p></div>
+        <div class="role"><span class="who o">Optimus Estate</span><p>Встречаем, организуем размещение и осмотры. При первом осмотре закрепляем клиента за Вами</p></div></div>
+      <div class="stage"><div class="st-h"><span class="st-n">04</span><span class="st-t">Сделка</span></div>
+        <div class="role"><span class="who">Вы</span><p>Поддерживаете связь с покупателем</p></div>
+        <div class="role"><span class="who o">Optimus Estate</span><p>Организуем бронирование, подготовку документов и юридическое сопровождение</p></div></div>
+      <div class="stage"><div class="st-h"><span class="st-n">05</span><span class="st-t">Расчёт</span></div>
+        <div class="role"><span class="who">Вы</span><p>Получаете согласованную комиссию</p></div>
+        <div class="role"><span class="who o">Optimus Estate</span><p>Выплачиваем вознаграждение по условиям сотрудничества</p></div></div>
+    </div>
+    <div class="after">
+      <p>После покупки по запросу Вашего клиента организуем ремонт, меблировку и управление недвижимостью.</p>
+      <a class="tlink" href="#services">Услуги для клиентов ↓</a>
+    </div>
+
+    <div class="faq" id="commission">
+      <div class="faq-l">
+        <h2>Комиссия и защита клиента</h2>
+        <p class="lead">Ответы на частые вопросы партнёров.</p>
+        <a class="btn btn-navy" href="#contacts">Обсудить комиссию</a>
+      </div>
+      <div>
+        <details class="q" open><summary>Когда клиент закрепляется за мной?</summary><p>При первом осмотре. Мы работаем только через партнёров и не ведём прямые продажи покупателям.</p></details>
+        <details class="q"><summary>Где посмотреть размер комиссии?</summary><p>Условия указаны в карточке каждого проекта. Для Belle Air предусмотрено 10% в цене, для Pomorie Luxury Village — 3% в цене + сверху. По остальным представленным предложениям комиссия добавляется сверху.</p></details>
+        <details class="q"><summary>Как уточнить порядок выплаты?</summary><p>Мы гарантируем выплату согласованной комиссии. Чтобы уточнить расчёт и сроки выплаты, свяжитесь с нами и укажите интересующий объект.</p></details>
+        <details class="q"><summary>Как узнать об условиях бонусной программы?</summary><p>Обратитесь к команде Optimus Estate за актуальными условиями для партнёров.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Услуги ══ -->
+<section class="sec" id="services" aria-labelledby="h-svc">
+  <div class="wrap">
+    <div class="sec-top" style="margin-bottom:0"><div><h2 id="h-svc">Услуги для Ваших клиентов</h2><p>То, что Вы можете предложить покупателю после выбора объекта</p></div></div>
+    <div class="svc-nav">
+      <a class="btn btn-line btn-sm" href="#renovation">Ремонт и дизайн</a>
+      <a class="btn btn-line btn-sm" href="#management">Управление</a>
+      <a class="btn btn-line btn-sm" href="#rental">Гарантированная аренда</a>
+    </div>
+
+    <div class="reno" id="renovation">
+      <div class="reno-img"><img src="img/renovation.jpg" alt="Светлая гостиная с видом на море, образцы материалов и планировка" loading="lazy" width="1200" height="800"/><span class="cap">Иллюстрация</span></div>
+      <div class="reno-t">
+        <p class="eyebrow" style="color:#7A5E1E">Для покупателей</p>
+        <h3>Ремонт, дизайн и меблировка</h3>
+        <p>Если покупатель хочет подготовить апартамент или дом для проживания или сдачи в аренду, Вы можете предложить ему помощь нашей команды. По запросу организуем дизайн интерьера, ремонт и меблировку.</p>
+        <a class="btn btn-gold" id="renoBtn" href="#contacts">Обсудить ремонт</a>
+      </div>
+    </div>
+
+    <div class="two">
+      <article class="sv" id="management">
+        <div class="im"><img src="img/management.jpg" alt="Отчётность по управлению недвижимостью на ноутбуке и телефоне" loading="lazy" width="800" height="450"/><span class="cap">Иллюстрация</span></div>
+        <div class="sv-b">
+          <h3>Управление недвижимостью</h3>
+          <p>Если собственник живёт в другой стране, мы поможем организовать обслуживание недвижимости и предоставим отчётность. Услуга доступна для всех представленных объектов.</p>
+          <a class="tlink" href="#contacts">Уточнить условия →</a>
+        </div>
+      </article>
+      <article class="sv" id="rental">
+        <div class="im"><img src="img/rental.jpg" alt="Гостиная апартамента с видом на море" loading="lazy" width="800" height="450"/><span class="cap">Иллюстрация</span></div>
+        <div class="sv-b">
+          <h3>Гарантированная аренда</h3>
+          <p>Для Тарсис и Belle Air предусмотрена программа фиксированного дохода по договору. Уточните условия для выбранного апартамента.</p>
+          <a class="tlink" href="#contacts">Обсудить аренду →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Материалы ══ -->
+<section class="sec white" id="materials" aria-labelledby="h-mat" style="padding:56px 0">
+  <div class="wrap">
+    <div class="sec-top" style="margin-bottom:22px"><div><h2 id="h-mat">Материалы для работы</h2></div></div>
+    <div class="mat">
+      <div class="mat-row">
+        <div><label for="matSel">Проект</label><select id="matSel"></select></div>
+        <div class="mat-act">
+          <a class="btn btn-navy" id="matPres" href="#" target="_blank" rel="noopener noreferrer">Презентация ↗</a>
+          <a class="btn btn-line" id="matPrice" href="#" target="_blank" rel="noopener noreferrer">Прайс и наличие ↗</a>
+        </div>
+        <span class="mat-sep"></span>
+        <a class="btn btn-gold" data-price href="#" target="_blank" rel="noopener noreferrer">Общий прайс ↗</a>
+      </div>
+      <p class="warn">Прайсы с условиями комиссии предназначены для партнёров.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ Контакты ══ -->
+<section class="sec contacts" id="contacts" aria-labelledby="h-c">
+  <div class="wrap">
+    <div class="c-grid">
+      <div>
+        <h2 id="h-c">Есть запрос от клиента?</h2>
+        <p class="lead">Сообщите нам бюджет, пожелания покупателя и удобные даты приезда. Мы поможем подобрать предложения и организовать осмотры.</p>
+        <div class="c-act">
+          <a class="btn btn-gold" id="mailBtn" href="#">Отправить запрос по email</a>
+          <a class="btn btn-line-w" id="showBtn" href="#staff">Согласовать показ</a>
+        </div>
+        <a class="video" href="https://youtu.be/vjC142aE-5o" target="_blank" rel="noopener noreferrer">Смотреть видео об Optimus Estate ↗</a>
+      </div>
+      <div class="c-box" id="staff" tabindex="-1">
+        <h3>По вопросам осмотров и дополнительной информации</h3>
+        <ul class="staff">
+          <li><b>Александр</b><a href="tel:+359877692546">+359 87 769 25 46</a></li>
+          <li><b>Василий</b><a href="tel:+359895176685">+359 89 517 66 85</a></li>
+        </ul>
+        <div class="c-more">
+          <div class="row"><span class="k">Почта</span><a href="mailto:optimusbg@mail.ru" id="mailTxt">optimusbg@mail.ru</a><button type="button" class="copy" id="copyBtn">Скопировать</button><span id="copyMsg" role="status" aria-live="polite" style="position:absolute;left:-9999px"></span></div>
+          <div class="row"><span class="k">Сайт</span><a href="https://bolgarskidom.com" target="_blank" rel="noopener noreferrer">bolgarskidom.com</a></div>
+          <div class="row"><span class="k">Instagram</span><a href="https://www.instagram.com/optimus.estate?igsh=MTEydXZhZnJlNzRzZg==" target="_blank" rel="noopener noreferrer">@optimus.estate ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><img src="img/logo-white.png" alt="Optimus Estate" width="140" height="30" loading="lazy"/><span>© Optimus Estate. Недвижимость на побережье Болгарии</span></div></footer>
+
+<script>
+/* ════════ НАСТРОЙКИ И ДАННЫЕ (единое место) ════════ */
+var PRICE_ALL = 'https://airtable.com/app4flQF8p47DvF7v/shr9xS2MU8pricfTu';   /* общий прайс */
+var RENOVATION_URL = '';   /* адрес презентации ремонта. Пусто = кнопка «Обсудить ремонт» ведёт к контактам.
+                              Когда адрес появится, впишите его сюда: кнопка сама станет «Смотреть презентацию ремонта ↗» */
+var CONTACT_EMAIL = 'optimusbg@mail.ru';
+var MAIL_SUBJECT  = 'Подбор недвижимости для клиента партнёра';
+var MAIL_BODY     = 'Бюджет: \nЛокация: \nДаты приезда: \n';
+
+var AB = 'https://airtable.com/app4flQF8p47DvF7v/';
+var PROJECTS = [
+  { id:'apollon', name:'Аполлон', loc:'Равда, Несебр', type:'Студии и апартаменты с 1–3 спальнями',
+    comm:'Комиссия сверху', feeLabel:'Такса поддержки', fee:'12–14 €/м²', rental:false,
+    pres:'https://optimus-estate.github.io/apollon/', price:AB+'shrOfWUrVA1HO54K1/tbl56x9OZb7wZEV4W', ig:'',
+    img:'img/apollon.jpg', alt:'Бассейн и корпуса комплекса Аполлон в Равде' },
+  { id:'tarsis', name:'Тарсис', loc:'Солнечный берег', type:'Студии и апартаменты с 1–2 спальнями',
+    comm:'Комиссия сверху', feeLabel:'Такса поддержки', fee:'16,80 €/м²', rental:true,
+    pres:'https://optimus-estate.github.io/tarsis/', price:AB+'shrA938t57aTDfK68/tbl56x9OZb7wZEV4W', ig:'',
+    img:'img/tarsis.jpg', alt:'Бассейн и территория комплекса Тарсис на Солнечном берегу' },
+  { id:'belle', name:'Belle Air', loc:'Святой Влас', type:'Апартаменты',
+    comm:'10% в цене', feeLabel:'Такса поддержки', fee:'9 €/м²', rental:true,
+    pres:'https://optimus-estate.github.io/belle-air.ru/', price:AB+'shrVvkghdvcsk604b/tbl56x9OZb7wZEV4W', ig:'https://www.instagram.com/belleair_svetivlas?utm_source=qr',
+    img:'img/belleair.jpg', alt:'Здание и бассейн комплекса Belle Air в Святом Власе' },
+  { id:'pomorie', name:'Pomorie Luxury Village', loc:'Поморие', type:'Дома с собственными участками',
+    comm:'3% в цене + сверху', feeLabel:'Формат', fee:'Без таксы поддержки', rental:false,
+    pres:'https://optimus-estate.github.io/pomorie.ru/', price:AB+'shrnfLx6VbdRji0tP', ig:'https://www.instagram.com/pomorieluxuryvillage/',
+    img:'img/pomorie.jpg', alt:'Дома комплекса Pomorie Luxury Village' },
+  { id:'central', name:'Central Park', loc:'Бургас', type:'Комплекс для круглогодичного проживания',
+    comm:'Комиссия сверху', feeLabel:'Такса поддержки', fee:'4,2 €/м²', rental:false,
+    pres:'https://optimus-estate.github.io/central-park.ru/', price:AB+'shrvIqf8UItHoXTLd/tbl56x9OZb7wZEV4W', ig:'',
+    img:'img/central.jpg', alt:'Вид сверху на комплекс Central Park в Бургасе' },
+  { id:'secondary', name:'Вторичный рынок', loc:'Побережье Болгарии', type:'Готовые апартаменты от собственников',
+    comm:'Комиссия сверху', feeLabel:'Готовность', fee:'Готовые объекты', rental:false,
+    pres:'', price:AB+'shrN6cqfIJZFu7txU/tbl56x9OZb7wZEV4W', ig:'',
+    img:'img/secondary.jpg', alt:'Курортный комплекс у моря, вторичный рынок' }
+];
+
+/* ════════ СБОРКА ════════ */
+(function(){
+  var acc = new URLSearchParams(location.search).get('accent');
+  if (acc === 'silver') document.documentElement.setAttribute('data-accent','silver');
+
+  var EXT = ' target="_blank" rel="noopener noreferrer"';
+  var PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+  document.querySelectorAll('[data-price]').forEach(function(a){ a.href = PRICE_ALL; });
+
+  document.getElementById('catalog').innerHTML = PROJECTS.map(function(p){
+    var svc = '<a href="#renovation">Ремонт и дизайн</a><a href="#management">Управление</a>' + (p.rental ? '<a href="#rental">Гарантированная аренда</a>' : '');
+    var acts = p.pres
+      ? '<div class="acts-row"><a class="btn btn-navy btn-sm" href="'+p.pres+'"'+EXT+' aria-label="Презентация: '+p.name+'">Презентация</a><a class="btn btn-line btn-sm" href="'+p.price+'"'+EXT+' aria-label="Прайс и наличие: '+p.name+'">Прайс и наличие</a></div>'
+      : '<div class="acts-row one"><a class="btn btn-navy btn-sm" href="'+p.price+'"'+EXT+' aria-label="Прайс и наличие: '+p.name+'">Прайс и наличие</a></div>';
+    var ig = '<div class="ig-row">' + (p.ig ? '<a href="'+p.ig+'"'+EXT+'>Смотреть в Instagram ↗</a>' : '') + '</div>';
+    return '<article class="card" id="p-'+p.id+'">'
+      + '<img src="'+p.img+'" alt="'+p.alt+'" width="1000" height="563" loading="lazy"/>'
+      + '<div class="cb"><h3>'+p.name+'</h3><p class="loc">'+PIN+p.loc+'</p><p class="type">'+p.type+'</p>'
+      + '<dl class="terms"><div class="comm"><dt>Комиссия</dt><dd>'+p.comm+'</dd></div><div><dt>'+p.feeLabel+'</dt><dd>'+p.fee+'</dd></div></dl>'
+      + '<div class="svc">'+svc+'</div>'
+      + '<div class="acts">'+acts+ig+'</div></div></article>';
+  }).join('');
+
+  /* материалы: выбор проекта */
+  var sel = document.getElementById('matSel'), pres = document.getElementById('matPres'), price = document.getElementById('matPrice');
+  sel.innerHTML = PROJECTS.map(function(p){ return '<option value="'+p.id+'">'+p.name+'</option>'; }).join('');
+  function upd(){
+    var p = PROJECTS.filter(function(x){ return x.id === sel.value; })[0];
+    price.href = p.price;
+    if (p.pres){ pres.href = p.pres; pres.style.display = ''; } else { pres.style.display = 'none'; }
+  }
+  sel.addEventListener('change', upd); upd();
+
+  /* кнопка ремонта */
+  var rb = document.getElementById('renoBtn');
+  if (RENOVATION_URL){ rb.href = RENOVATION_URL; rb.textContent = 'Смотреть презентацию ремонта ↗'; rb.target = '_blank'; rb.rel = 'noopener noreferrer'; }
+
+  /* контакты */
+  document.getElementById('mailBtn').href = 'mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent(MAIL_SUBJECT)+'&body='+encodeURIComponent(MAIL_BODY);
+  document.getElementById('showBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    var box = document.getElementById('staff');
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+    box.focus({preventScroll:true});
+  });
+  var cb = document.getElementById('copyBtn'), cm = document.getElementById('copyMsg');
+  cb.addEventListener('click', function(){
+    function ok(){ cb.textContent = 'Скопировано'; cm.textContent = 'Адрес скопирован'; setTimeout(function(){ cb.textContent = 'Скопировать'; }, 2000); }
+    function fallback(){
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('mailTxt'));
+      var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); ok(); } catch(e){ cb.textContent = 'Выделено'; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(CONTACT_EMAIL).then(ok, fallback); } else { fallback(); }
+  });
+
+  /* меню */
+  var nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  var hasSub = document.getElementById('hasSub'), subBtn = document.getElementById('subBtn'), lang = document.getElementById('lang');
+  function closeMenu(){ nav.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  function closeSub(){ hasSub.classList.remove('open'); subBtn.setAttribute('aria-expanded','false'); }
+  burger.addEventListener('click', function(){
+    var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o ? 'true' : 'false'); lang.removeAttribute('open');
+  });
+  subBtn.addEventListener('click', function(){
+    var o = hasSub.classList.toggle('open'); subBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){ if (e.target.closest('a')){ closeMenu(); closeSub(); } });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ closeMenu(); closeSub(); lang.removeAttribute('open'); }
+  });
+  document.addEventListener('click', function(e){
+    if (!lang.contains(e.target)) lang.removeAttribute('open');
+    if (!hasSub.contains(e.target)) closeSub();
+  });
+  lang.addEventListener('toggle', function(){ if (lang.open) closeMenu(); });
+  /* при прямом открытии ссылки с якорем (#objects, #how...) пересчитываем позицию после загрузки шрифтов и каталога */
+  if (location.hash && location.hash.length > 1){
+    var fix = function(){
+      var t = null; try { t = document.querySelector(location.hash); } catch(e){}
+      if (t) t.scrollIntoView({behavior:'instant', block:'start'});
+    };
+    var fr = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+    fr.then(function(){ requestAnimationFrame(fix); });
+    window.addEventListener('load', function(){ setTimeout(fix, 60); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,6 @@
 # test
-## Редизайн по ТЗ (тестовая версия)
-- `index.html` — новая страница по ТЗ «Optimus General» (русская версия). Данные проектов, ссылки на прайсы и настройки находятся в начале блока `<script>`.
-- Адрес презентации ремонта: переменная `RENOVATION_URL` в начале скрипта. Пока пусто, кнопка «Обсудить ремонт» ведёт к контактам.
-- Серебристый вариант акцента для просмотра: добавьте `?accent=silver` к адресу.
-- `index-video-draft.html` — предыдущий черновик с видео в шапке и 3D-логотипом (сохранён без изменений).
-- Фото лежат в `img/`. Заменить: `img/hero.jpg` (шапка), `img/<проект>.jpg` (карточки), `img/renovation.jpg`, `img/management.jpg`, `img/rental.jpg`.
+## Партнёрская платформа (тестовая версия 2.1)
+- `index.html` — приложение на hash-маршрутах (`#objects`, `#project/tarsis`, `#how`, `#tour`, `#commission`, `#services`, `#renovation`, `#management`, `#rental`, `#lawyer`, `#materials`, `#prices`, `#contacts`, `#more`).
+- Данные и ссылки: блоки `CONFIG` и `PROJECTS` в начале `<script>`. Там же `renovationPresentationUrl` (презентация ремонта; пусто — кнопка ведёт к контактам).
+- Фото проектов: `img/apollon.jpg`, `tarsis.jpg`, `belleair.jpg`, `pomorie.jpg`, `central.jpg`, `secondary.jpg`; иллюстрации услуг: `renovation.jpg`, `management.jpg`, `rental.jpg`; знак: `optimus-mark.png`.
+- `index-v1-long-page.html` — предыдущая версия по первому ТЗ; `index-video-draft.html` — ранний черновик с видео.
