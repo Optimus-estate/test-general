@@ -219,45 +219,47 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
 /* ═══ Раздел «Как мы работаем» ═══ */
 .hw{--hw-line:#E4DDD6;--hw-act:#EE6817;--hw-actbg:#FFF3E7;--hw-cond:#FCF1E4;--hw-ic:#B74908;--hw-mut:#605953}
 .hw-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
-.hw-card{display:flex;flex-direction:column;text-align:left;width:100%;background:#fff;border:1.5px solid var(--hw-line);border-radius:16px;overflow:hidden;padding:0;position:relative;scroll-margin-top:92px;cursor:pointer;color:var(--text)}
+.hw-card{display:flex;flex-direction:column;text-align:left;width:100%;background:#fff;border:1px solid var(--hw-line);box-shadow:0 3px 8px #43220506;border-radius:16px;overflow:hidden;padding:0;position:relative;scroll-margin-top:92px;cursor:pointer;color:var(--text)}
 .hw-card:hover{border-color:#e9b99a}
-.hw-ph{display:block;width:100%;aspect-ratio:3/1;overflow:hidden;background:#EEE8E1}
-.hw-ph img{width:100%;height:100%;object-fit:cover}
-.hw-tx{display:flex;flex-direction:column;gap:4px;padding:14px 56px 16px 18px}
-.hw-ey{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--hw-ic)}
-.hw-ti{font-size:17px;font-weight:700;line-height:1.3}
-.hw-chev{position:absolute;right:14px;bottom:16px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F3EEE9;color:var(--text)}
+.hw-ph{display:block;width:100%;aspect-ratio:1254/418;overflow:hidden;background:#EEE8E1}
+.hw-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.hw-tx{display:flex;flex-direction:column;gap:3px;padding:15px 52px 17px 17px}
+.hw-ti{font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.hw-ca{font-size:13px;line-height:1.4;color:var(--hw-mut)}
+.hw-chev{position:absolute;right:15px;bottom:38px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;color:var(--hw-ic)}
 .hw-chev svg.i{width:18px;height:18px;transform:rotate(90deg);transition:transform .15s}
-.hw-card[aria-expanded="true"]{border-color:var(--hw-act);background:var(--hw-actbg)}
-.hw-card[aria-expanded="true"] .hw-chev{background:var(--hw-act);color:#fff}
+.hw-card[aria-expanded="true"]{border-color:var(--hw-act);box-shadow:0 0 0 1px var(--hw-act);background:var(--hw-actbg)}
 .hw-card[aria-expanded="true"] .hw-chev svg.i{transform:rotate(-90deg)}
 .hw-card:focus-visible{outline:3px solid var(--text);outline-offset:3px}
-.hw-panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;background:#fff;border:1px solid var(--hw-line);border-radius:16px;padding:22px}
+.hw-panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:30px;background:#fff;border:1px solid var(--hw-line);border-radius:16px;padding:22px}
 .hw-panel[hidden]{display:none}
 .hw-main{min-width:0}
-.hw-pt{font-size:22px;line-height:1.25;margin-bottom:16px}
-.hw-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.hw-col{border-left:2px solid var(--hw-act);padding-left:16px}
-.hw-col h4{font-size:15px;font-weight:700;margin-bottom:6px}
+.hw-pt{font-size:22px;line-height:1.25;letter-spacing:-.02em;margin-bottom:19px}
+.hw-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.hw-col{border-top:2px solid #F5914D;padding-top:12px}
+.hw-col h4{font-size:15px;font-weight:700;margin-bottom:5px}
 .hw-col p{font-size:15px;color:var(--hw-mut);line-height:1.55}
-.hw-side{background:var(--hw-cond);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
-.hw-side h4{font-size:15px;font-weight:700;margin-bottom:6px}
+.hw-side{background:var(--hw-cond);border-radius:12px;padding:16px 19px 19px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.hw-side h4{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;margin-bottom:8px}
+.hw-side h4>svg.i{width:18px;height:18px;color:var(--hw-ic);flex:none}
 .hw-side h4 a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--text)}
 .hw-side h4 a:hover{text-decoration:underline;text-underline-offset:3px}
 .hw-side h4 svg.i{width:16px;height:16px;color:var(--hw-ic)}
-.hw-side p{font-size:15px;color:var(--text);line-height:1.55}
+.hw-side p{font-size:14px;color:#46382C;line-height:1.55}
 .hw-side p+p{margin-top:6px}
 .hw-side .btn{width:100%}
-.hw-g{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--hw-line);border-radius:16px}
-.hw-g>div{display:flex;gap:14px;align-items:flex-start;padding:18px 20px}
-.hw-g>div+div{border-left:1px solid var(--hw-line)}
-.hw-g .gi{width:42px;height:42px;border-radius:12px;background:var(--hw-cond);color:var(--hw-ic);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hw-g{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--hw-line);border-radius:16px;padding:18px 24px}
+.hw-g>div{display:flex;gap:16px;align-items:center}
+.hw-g>div+div{border-left:1px solid #E9DED4;padding-left:28px}
+.hw-g .gi{width:26px;height:26px;color:var(--hw-ic);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hw-g .gi svg.i{width:26px;height:26px}
 .hw-g b{display:block;font-size:16px;line-height:1.3}
-.hw-g span.t{display:block;font-size:14px;color:var(--hw-mut);margin-top:2px}
-.hw-acc{margin-top:12px;background:#fff;border:1px solid var(--hw-line);border-radius:16px}
-.hw-acc>button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:0 20px;text-align:left;font-weight:700;font-size:16px;border-radius:16px}
-.hw-acc>button .pm{margin-left:auto}
-.hw-acc>button[aria-expanded="true"] .pm::after{display:none}
+.hw-g span.t{display:block;font-size:13px;color:var(--hw-mut);margin-top:3px}
+.hw-acc{margin-top:15px;background:#fff;border:1px solid var(--hw-line);border-radius:16px}
+.hw-acc>button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:0 22px;text-align:left;font-weight:700;font-size:16px;border-radius:16px}
+.hw-acc>button .hw-ac{margin-left:auto;display:flex;color:var(--hw-ic)}
+.hw-acc>button .hw-ac svg.i{width:18px;height:18px;transform:rotate(90deg);transition:transform .15s}
+.hw-acc>button[aria-expanded="true"] .hw-ac svg.i{transform:rotate(-90deg)}
 .hw-acc>button .gi{color:var(--hw-ic);display:flex}
 .hw-acc-b{padding:4px 20px 20px}
 .hw-acc-b[hidden]{display:none}
@@ -270,16 +272,23 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
 .hw-links a:hover{border-color:var(--hw-act)}
 .hw-links svg.i{width:16px;height:16px;color:var(--hw-ic)}
 .hw-m .hw-list{grid-template-columns:minmax(0,1fr);gap:10px}
-.hw-m .hw-card{flex-direction:row;align-items:center;gap:0;border-radius:16px}
-.hw-m .hw-ph{width:104px;aspect-ratio:auto;height:78px;flex-shrink:0}
-.hw-m .hw-tx{padding:10px 52px 10px 14px}
-.hw-m .hw-ti{font-size:16px}
-.hw-m .hw-chev{bottom:auto;top:50%;transform:translateY(-50%);right:12px}
-.hw-m .hw-panel{grid-template-columns:minmax(0,1fr);padding:16px;gap:14px}
+.hw-m .hw-card{flex-direction:row;align-items:stretch;gap:0;border-radius:16px}
+.hw-m .hw-ph{width:22%;max-width:86px;min-width:72px;aspect-ratio:auto;min-height:68px;flex-shrink:0}
+.hw-m .hw-tx{flex:1;min-width:0;justify-content:center;padding:12px 28px 12px 12px}
+.hw-m .hw-ti{font-size:15px}
+.hw-m .hw-ca{font-size:12px;letter-spacing:-.01em}
+.hw-m .hw-chev{bottom:auto;top:50%;transform:translateY(-50%);right:9px;width:18px;height:18px}
+.hw-m .hw-chev svg.i{width:16px;height:16px}
+.hw-m .hw-panel{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}
+.hw-m .hw-col{border-top:0;padding-top:0}
+.hw-m .hw-col p{font-size:14px}
+.hw-m .hw-side{padding:12px 13px 15px}
+.hw-m .hw-g{padding:14px;gap:14px}
+.hw-m .hw-acc>button{padding:0 16px}
 .hw-m .hw-pt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 .hw-m .hw-cols{grid-template-columns:minmax(0,1fr);gap:14px}
 .hw-m .hw-g{grid-template-columns:minmax(0,1fr)}
-.hw-m .hw-g>div+div{border-left:0;border-top:1px solid var(--hw-line)}
+.hw-m .hw-g>div+div{border-left:0;padding-left:0}
 .hw-m .hw-steps{grid-template-columns:minmax(0,1fr);gap:0}
 .hw-m .hw-steps li{padding:4px 0 14px 42px;min-height:34px}
 .hw-m .hw-steps li::before{top:0}
@@ -492,6 +501,7 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.3c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6.2z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></symbol>
     <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M9 6.5h5.5a3 3 0 0 1 0 6h-5a3 3 0 0 0 0 6H15"/></symbol>
     <symbol id="i-euro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.4 9.2a4 4 0 1 0 0 5.6M7.8 11h5.4M7.8 13.2h5.4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
@@ -700,22 +710,22 @@ function vProject(args){
 /* ═══ «Как мы работаем»: три сценария ═══ */
 var HW = [
   { id:'show', n:'01', label:'Совместные показы', cap:'Вы уже в Болгарии и приходите с клиентом', title:'Совместный показ в Болгарии',
-    img:'img/how-1.jpg', pos:'50% 30%', cta:'Согласовать показ', topic:'Совместный показ',
+    img:'img/how-1.jpg', pos:'46% 50%', cta:'Согласовать показ', topic:'Совместный показ',
     before:'Пришлите бюджет, пожелания клиента и удобное время.',
     take:'Подберём объекты, отправим прайсы и материалы для рекламы. Вместе с Вами проведём показы.',
-    side:'<h4>После показа</h4><p>Обсудим выбор клиента и при необходимости организуем бронирование.</p>',
+    side:'<h4>@@CLOCK@@После показа</h4><p>Обсудим выбор клиента и при необходимости организуем бронирование.</p>',
     draft:'Здравствуйте! Хочу согласовать совместный показ. Бюджет и пожелания клиента — … Удобная дата и время — …' },
   { id:'recv', n:'02', label:'Приём клиента', cap:'Клиент приезжает без Вас', title:'Клиент приезжает без Вас',
-    img:'img/how-2.jpg', pos:'50% 50%', cta:'Обсудить приезд клиента', topic:'Приезд клиента',
+    img:'img/how-2.jpg', pos:'44% 50%', cta:'Обсудить приезд клиента', topic:'Приезд клиента',
     before:'Сообщите даты поездки, бюджет и пожелания клиента. Мы согласуем с Вами программу показов.',
     take:'Встретим клиента, организуем заселение и показы. Сообщим Вам результаты и организуем обратный трансфер.',
-    side:'<h4><a href="#tour">Тур на 3 ночи '+'@@CHEV@@'+'</a></h4><p><b>При покупке</b> проживание и трансфер для покупателя бесплатны.</p><p><b>Без покупки</b> проживание и трансфер оплачивает клиент.</p>',
+    side:'<h4>@@CLOCK@@<a href="#tour">Тур на 3 ночи '+'@@CHEV@@'+'</a></h4><p><b>При покупке</b> проживание и трансфер для покупателя бесплатны.</p><p><b>Без покупки</b> проживание и трансфер оплачивает клиент.</p>',
     draft:'Здравствуйте! Мой клиент приезжает в Болгарию без меня. Даты поездки — … Бюджет и пожелания — …' },
   { id:'tour', n:'03', label:'Тур по недвижимости', cap:'Вы приезжаете с клиентом или группой', title:'Вы приезжаете с клиентом или группой',
-    img:'img/how-3.jpg', pos:'50% 55%', cta:'Спланировать тур', topic:'Тур по недвижимости',
+    img:'img/how-3.jpg', pos:'64% 50%', cta:'Спланировать тур', topic:'Тур по недвижимости',
     before:'Укажите даты, число участников и пожелания каждого покупателя. Вместе составим маршрут.',
     take:'Организуем встречу, размещение, осмотры объектов и обратный трансфер. Вы участвуете в показах вместе с нами.',
-    side:'<h4><a href="#tour">Тур на 3 ночи '+'@@CHEV@@'+'</a></h4><p>При покупке проживание и трансфер для покупателя бесплатны, иначе их оплачивает клиент. <b>Условия для групп согласуем отдельно.</b></p>',
+    side:'<h4>@@CLOCK@@<a href="#tour">Тур на 3 ночи '+'@@CHEV@@'+'</a></h4><p>При покупке проживание и трансфер для покупателя бесплатны, иначе их оплачивает клиент. <b>Условия для групп согласуем отдельно.</b></p>',
     draft:'Здравствуйте! Хочу обсудить тур по недвижимости. Даты — … Количество участников — … Запросы покупателей — …' }
 ];
 var hwUser = { chose:false, sel:-1 };   /* выбор пользователя сохраняется при смене ширины */
@@ -724,8 +734,8 @@ function vHow(){
   hwUser = { chose:false, sel:-1 };
   var cards = HW.map(function(h, i){
     return '<button type="button" class="hw-card" id="hw-c'+i+'" data-i="'+i+'" aria-expanded="false" aria-controls="hw-panel">'
-      + '<span class="hw-ph"><img src="'+h.img+'" alt="" width="1000" height="334" loading="lazy" style="object-position:'+h.pos+'"/></span>'
-      + '<span class="hw-tx"><span class="hw-ey">'+h.n+' · '+h.label+'</span><span class="hw-ti">'+h.cap+'</span></span>'
+      + '<span class="hw-ph"><img src="'+h.img+'" alt="" width="1254" height="418" loading="lazy" style="object-position:'+h.pos+'"/></span>'
+      + '<span class="hw-tx"><span class="hw-ti">'+h.label+'</span><span class="hw-ca">'+h.cap+'</span></span>'
       + '<span class="hw-chev">'+ico('chev')+'</span></button>';
   }).join('');
   var steps = ['Вы присылаете запрос.','Мы подбираем объекты и отправляем материалы.','Проводим показы. При первом показе закрепляем клиента за Вами.','Организуем бронирование.','Сопровождаем сделку.','Выплачиваем согласованную комиссию.'];
@@ -733,9 +743,9 @@ function vHow(){
   + '<p class="lede">Работаем только через партнёров. Выберите, как пройдут показы для Вашего клиента.</p>'
   + '<div class="hw" id="hw">'
   + '<div class="hw-list" id="hw-list">'+cards+'<section class="hw-panel" id="hw-panel" role="region" hidden></section></div>'
-  + '<div class="hw-g"><div><span class="gi">'+ico('shield')+'</span><span><b>Клиент закреплён за Вами</b><span class="t">Фиксируем это при первом показе</span></span></div>'
-  + '<div><span class="gi">'+ico('euro')+'</span><span><b>Гарантируем выплату комиссии</b><span class="t">Условия согласуем с Вами заранее</span></span></div></div>'
-  + '<div class="hw-acc"><button type="button" id="hw-acc-b" aria-expanded="false" aria-controls="hw-acc-p"><span class="gi">'+ico('route')+'</span>От запроса до выплаты комиссии<span class="pm" aria-hidden="true"></span></button>'
+  + '<div class="hw-g"><div><span class="gi">'+ico('shield')+'</span><span><b>Клиент закреплён за Вами</b><span class="t">Фиксируем это при первом показе.</span></span></div>'
+  + '<div><span class="gi">'+ico('euro')+'</span><span><b>Гарантируем выплату комиссии</b><span class="t">Условия согласуем с Вами заранее.</span></span></div></div>'
+  + '<div class="hw-acc"><button type="button" id="hw-acc-b" aria-expanded="false" aria-controls="hw-acc-p">От запроса до выплаты комиссии<span class="hw-ac" aria-hidden="true">'+ico('chev')+'</span></button>'
   + '<div class="hw-acc-b" id="hw-acc-p" role="region" aria-labelledby="hw-acc-b" hidden><ol class="hw-steps">'+steps.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ol>'
   + '<p class="hw-after">По запросу организуем ремонт, меблировку и управление недвижимостью. Все услуги адвоката оплачиваются отдельно.</p>'
   + '<div class="hw-links"><a href="#commission">Комиссия '+ico('chev')+'</a><a href="#renovation">Ремонт и дизайн '+ico('chev')+'</a><a href="#management">Управление '+ico('chev')+'</a><a href="#lawyer">Услуги адвоката '+ico('chev')+'</a></div></div></div>'
@@ -769,7 +779,7 @@ function wireHow(){
       ? '<div class="hw-cols"><div class="hw-col"><h4>До показа</h4><p>'+h.before+'</p></div><div class="hw-col"><h4>Что мы берём на себя</h4><p>'+h.take+'</p></div></div>'
       : '<div class="hw-cols"><div class="hw-col"><h4>До показа</h4><p>'+h.before+'</p></div><div class="hw-col"><h4>Что мы берём на себя</h4><p>'+h.take+'</p></div></div>';
     panel.innerHTML = '<div class="hw-main"><h3 class="hw-pt">'+h.title+'</h3>'+cols+'</div>'
-      + '<aside class="hw-side"><div>'+h.side.replace('@@CHEV@@', ico('chev'))+'</div><button type="button" class="btn sand" data-cta="'+i+'">'+h.cta+' '+ico('arrow')+'</button></aside>';
+      + '<aside class="hw-side"><div>'+h.side.replace('@@CLOCK@@', ico('clock')).replace('@@CHEV@@', ico('chev'))+'</div><button type="button" class="btn sand" data-cta="'+i+'">'+h.cta+' '+ico('arrow')+'</button></aside>';
     panel.hidden = false;
     /* телефон: панель сразу под выбранной строкой; компьютер: под рядом карточек */
     if (mobile) cards[i].after(panel); else list.appendChild(panel);
