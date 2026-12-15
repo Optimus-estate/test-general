@@ -250,8 +250,11 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
 .who-sel label span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #ffffff44;font-size:15px;font-weight:700;color:#fff}
 .who-sel input:checked+span{background:#ffffff22;border-color:#FFB26B}
 .who-sel input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
-.show-btns{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:14px}
-.show-btns .btn{margin-top:0}
+.show-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;max-width:760px}
+.show-btns .btn{margin-top:0;padding:0 24px;min-height:48px}
+/* цвета мессенджеров */
+.gloss .btn.wa-btn{--hi:#6fe09a;--top:#2fb864;--low:#14883f;--lo:#12793a;--base:#0a5a2b;color:#fff;text-shadow:0 1px 1px #0a3d1d80}
+.gloss .btn.vb-btn{--hi:#a99cff;--top:#7a67f5;--low:#5a45d6;--lo:#523ec8;--base:#35268f;color:#fff;text-shadow:0 1px 1px #1d124f80}
 .gloss .btn[aria-disabled="true"],.gloss .btn.pending{opacity:.55;cursor:not-allowed;pointer-events:none}
 .burger,.side-x,.scrim{display:none}
 .noscroll{overflow:hidden}
@@ -325,7 +328,8 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
   .vhead .tools .btn{min-height:44px}
   .people{grid-template-columns:minmax(0,1fr)}
   .social{grid-template-columns:minmax(0,1fr)}
-  .show-btns{grid-template-columns:1fr}
+  .show-btns{flex-direction:column;gap:12px}
+  .show-btns .btn{width:100%}
   .pcard .btn,.mcard .acts,.mcard .acts .btn{width:100%}
   .pcard .btn{flex:1 1 100%}
 }
@@ -724,7 +728,7 @@ function vContacts(args){
   return head('Связь с командой')
   + '<section class="dark">'+(tl?'<div class="topic">Тема: '+esc(tl)+'</div>':'')+'<h2>Согласовать показ</h2><p>Сообщите нам бюджет, пожелания покупателя и удобные даты приезда. Подберём предложения и организуем осмотры.</p>'
   + '<fieldset class="who-sel"><legend class="sr">Кому написать</legend><span class="who-t" aria-hidden="true">Кому написать:</span>'+sel+'</fieldset>'
-  + '<div class="show-btns"><a class="btn sand" id="waBtn" href="#" '+EXT.trim()+'>Написать в WhatsApp '+ico('wa')+'</a><a class="btn" id="vbBtn" href="#">Написать в Viber '+ico('vb')+'</a></div></section>'
+  + '<div class="show-btns"><a class="btn wa-btn" id="waBtn" href="#" '+EXT.trim()+'>Написать в WhatsApp '+ico('wa')+'</a><a class="btn vb-btn" id="vbBtn" href="#">Написать в Viber '+ico('vb')+'</a></div></section>'
   + '<div class="cgroup-t">Позвонить и написать в мессенджер</div><div class="people">'+people+'</div>'
   + '<div class="cgroup-t" style="margin-top:6px">Почта</div>'
   + '<div class="mcard"><span class="av" aria-hidden="true">'+ico('chat')+'</span><div class="who"><span class="pn">Почта</span><a class="pp" href="mailto:'+CONFIG.email+'" aria-label="Написать на '+CONFIG.email+'">'+CONFIG.email+'</a></div>'
