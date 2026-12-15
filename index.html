@@ -216,6 +216,99 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
 .mcard .acts{display:flex;gap:10px;flex-wrap:wrap}
 .cgroup-t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:22px 2px 8px}
 
+/* ═══ Раздел «Как мы работаем» ═══ */
+.hw{--hw-line:#E4DDD6;--hw-act:#EE6817;--hw-actbg:#FFF3E7;--hw-cond:#FCF1E4;--hw-ic:#B74908;--hw-mut:#605953}
+.hw-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.hw-card{display:flex;flex-direction:column;text-align:left;width:100%;background:#fff;border:1.5px solid var(--hw-line);border-radius:16px;overflow:hidden;padding:0;position:relative;scroll-margin-top:92px;cursor:pointer;color:var(--text)}
+.hw-card:hover{border-color:#e9b99a}
+.hw-ph{display:block;width:100%;aspect-ratio:3/1;overflow:hidden;background:#EEE8E1}
+.hw-ph img{width:100%;height:100%;object-fit:cover}
+.hw-tx{display:flex;flex-direction:column;gap:4px;padding:14px 56px 16px 18px}
+.hw-ey{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--hw-ic)}
+.hw-ti{font-size:17px;font-weight:700;line-height:1.3}
+.hw-chev{position:absolute;right:14px;bottom:16px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F3EEE9;color:var(--text)}
+.hw-chev svg.i{width:18px;height:18px;transform:rotate(90deg);transition:transform .15s}
+.hw-card[aria-expanded="true"]{border-color:var(--hw-act);background:var(--hw-actbg)}
+.hw-card[aria-expanded="true"] .hw-chev{background:var(--hw-act);color:#fff}
+.hw-card[aria-expanded="true"] .hw-chev svg.i{transform:rotate(-90deg)}
+.hw-card:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.hw-panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;background:#fff;border:1px solid var(--hw-line);border-radius:16px;padding:22px}
+.hw-panel[hidden]{display:none}
+.hw-main{min-width:0}
+.hw-pt{font-size:22px;line-height:1.25;margin-bottom:16px}
+.hw-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.hw-col{border-left:2px solid var(--hw-act);padding-left:16px}
+.hw-col h4{font-size:15px;font-weight:700;margin-bottom:6px}
+.hw-col p{font-size:15px;color:var(--hw-mut);line-height:1.55}
+.hw-side{background:var(--hw-cond);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.hw-side h4{font-size:15px;font-weight:700;margin-bottom:6px}
+.hw-side h4 a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--text)}
+.hw-side h4 a:hover{text-decoration:underline;text-underline-offset:3px}
+.hw-side h4 svg.i{width:16px;height:16px;color:var(--hw-ic)}
+.hw-side p{font-size:15px;color:var(--text);line-height:1.55}
+.hw-side p+p{margin-top:6px}
+.hw-side .btn{width:100%}
+.hw-g{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--hw-line);border-radius:16px}
+.hw-g>div{display:flex;gap:14px;align-items:flex-start;padding:18px 20px}
+.hw-g>div+div{border-left:1px solid var(--hw-line)}
+.hw-g .gi{width:42px;height:42px;border-radius:12px;background:var(--hw-cond);color:var(--hw-ic);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hw-g b{display:block;font-size:16px;line-height:1.3}
+.hw-g span.t{display:block;font-size:14px;color:var(--hw-mut);margin-top:2px}
+.hw-acc{margin-top:12px;background:#fff;border:1px solid var(--hw-line);border-radius:16px}
+.hw-acc>button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:0 20px;text-align:left;font-weight:700;font-size:16px;border-radius:16px}
+.hw-acc>button .pm{margin-left:auto}
+.hw-acc>button[aria-expanded="true"] .pm::after{display:none}
+.hw-acc>button .gi{color:var(--hw-ic);display:flex}
+.hw-acc-b{padding:4px 20px 20px}
+.hw-acc-b[hidden]{display:none}
+.hw-steps{counter-reset:s;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.hw-steps li{position:relative;padding-top:38px;font-size:14px;line-height:1.45;color:var(--text)}
+.hw-steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--hw-cond);color:var(--hw-ic);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.hw-after{margin-top:16px;padding:14px 16px;background:var(--hw-cond);border-radius:12px;font-size:15px}
+.hw-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hw-links a{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border:1.5px solid var(--hw-line);border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;background:#fff}
+.hw-links a:hover{border-color:var(--hw-act)}
+.hw-links svg.i{width:16px;height:16px;color:var(--hw-ic)}
+.hw-m .hw-list{grid-template-columns:minmax(0,1fr);gap:10px}
+.hw-m .hw-card{flex-direction:row;align-items:center;gap:0;border-radius:16px}
+.hw-m .hw-ph{width:104px;aspect-ratio:auto;height:78px;flex-shrink:0}
+.hw-m .hw-tx{padding:10px 52px 10px 14px}
+.hw-m .hw-ti{font-size:16px}
+.hw-m .hw-chev{bottom:auto;top:50%;transform:translateY(-50%);right:12px}
+.hw-m .hw-panel{grid-template-columns:minmax(0,1fr);padding:16px;gap:14px}
+.hw-m .hw-pt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.hw-m .hw-cols{grid-template-columns:minmax(0,1fr);gap:14px}
+.hw-m .hw-g{grid-template-columns:minmax(0,1fr)}
+.hw-m .hw-g>div+div{border-left:0;border-top:1px solid var(--hw-line)}
+.hw-m .hw-steps{grid-template-columns:minmax(0,1fr);gap:0}
+.hw-m .hw-steps li{padding:4px 0 14px 42px;min-height:34px}
+.hw-m .hw-steps li::before{top:0}
+.pm{position:relative;width:18px;height:18px;flex-shrink:0}
+.pm::before,.pm::after{content:'';position:absolute;left:1px;right:1px;top:8px;height:2px;border-radius:2px;background:var(--text)}
+.pm::after{transform:rotate(90deg)}
+/* окно «Связаться с командой» */
+.hw-dlg{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);color:var(--text);background:#fff;box-shadow:0 20px 60px #1c191766}
+.hw-dlg::backdrop{background:#1c191799}
+.hw-dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 8px}
+.hw-dh h3{font-size:20px}
+.hw-x{width:44px;height:44px;border-radius:12px;background:#F3EEE9;display:flex;align-items:center;justify-content:center}
+.hw-db{padding:0 20px 20px}
+.hw-topic{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:8px;background:var(--hw-cond,#FCF1E4);color:#B74908;font-size:13px;font-weight:700}
+.hw-note{margin-top:10px;font-size:14px;color:#605953}
+.hw-dlg textarea{display:block;width:100%;min-height:110px;margin-top:10px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.5;border:1.5px solid #E4DDD6;border-radius:12px;resize:vertical;color:var(--text)}
+.hw-dlg textarea:focus{outline:3px solid #ffd9bd;border-color:#EE6817}
+.hw-cp{margin-top:8px;min-height:44px;padding:0 14px;border:1.5px solid #E4DDD6;border-radius:12px;font-weight:700;font-size:14px;background:#fff}
+.hw-cp:hover{border-color:#EE6817}
+.hw-who{margin-top:14px;display:grid;gap:10px}
+.hw-p{border:1px solid #E4DDD6;border-left:5px solid #EE6817;border-radius:14px;padding:12px 14px}
+.hw-p b{font-size:17px}
+.hw-p .ph{display:block;font-size:15px;color:#605953}
+.hw-pb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.hw-pb .mb{padding:0 6px;font-size:13px}
+.hw-pb .mb svg.i{width:18px;height:18px}
+.hw-pb a.call{border-color:#EE6817}
+@media (max-width:520px){.hw-pb{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.hw-chev svg.i{transition:none}}
 /* соцсети */
 .social{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stile{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--text)}
@@ -396,6 +489,10 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
     <symbol id="i-yt" viewBox="0 0 24 24"><rect x="3" y="5.8" width="18" height="12.4" rx="3.6"/><path d="M10.4 9.4v5.2l4.4-2.6z"/></symbol>
     <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.8 20v-7h2.4l.4-2.9h-2.8V8.3c0-.8.3-1.4 1.5-1.4h1.4V4.3c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v2.3H8.7V13h2.4v7z"/></symbol>
     <symbol id="i-tgc" viewBox="0 0 24 24"><path d="M21 4.2L3.4 11l5.9 2.2L11.4 20l3-3.9 4.6 3.4z"/><path d="M9.3 13.2L21 4.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7 2.7v5.3c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6.2z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M9 6.5h5.5a3 3 0 0 1 0 6h-5a3 3 0 0 0 0 6H15"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.4 9.2a4 4 0 1 0 0 5.6M7.8 11h5.4M7.8 13.2h5.4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
   </defs>
@@ -600,17 +697,137 @@ function vProject(args){
   + '</div></div>';
 }
 
+/* ═══ «Как мы работаем»: три сценария ═══ */
+var HW = [
+  { id:'show', n:'01', label:'Совместные показы', cap:'Вы уже в Болгарии и приходите с клиентом', title:'Совместный показ в Болгарии',
+    img:'img/how-1.jpg', pos:'50% 30%', cta:'Согласовать показ', topic:'Совместный показ',
+    before:'Пришлите бюджет, пожелания клиента и удобное время.',
+    take:'Подберём объекты, отправим прайсы и материалы для рекламы. Вместе с Вами проведём показы.',
+    side:'<h4>После показа</h4><p>Обсудим выбор клиента и при необходимости организуем бронирование.</p>',
+    draft:'Здравствуйте! Хочу согласовать совместный показ. Бюджет и пожелания клиента — … Удобная дата и время — …' },
+  { id:'recv', n:'02', label:'Приём клиента', cap:'Клиент приезжает без Вас', title:'Клиент приезжает без Вас',
+    img:'img/how-2.jpg', pos:'50% 50%', cta:'Обсудить приезд клиента', topic:'Приезд клиента',
+    before:'Сообщите даты поездки, бюджет и пожелания клиента. Мы согласуем с Вами программу показов.',
+    take:'Встретим клиента, организуем заселение и показы. Сообщим Вам результаты и организуем обратный трансфер.',
+    side:'<h4><a href="#tour">Тур на 3 ночи '+'@@CHEV@@'+'</a></h4><p><b>При покупке</b> проживание и трансфер для покупателя бесплатны.</p><p><b>Без покупки</b> проживание и трансфер оплачивает клиент.</p>',
+    draft:'Здравствуйте! Мой клиент приезжает в Болгарию без меня. Даты поездки — … Бюджет и пожелания — …' },
+  { id:'tour', n:'03', label:'Тур по недвижимости', cap:'Вы приезжаете с клиентом или группой', title:'Вы приезжаете с клиентом или группой',
+    img:'img/how-3.jpg', pos:'50% 55%', cta:'Спланировать тур', topic:'Тур по недвижимости',
+    before:'Укажите даты, число участников и пожелания каждого покупателя. Вместе составим маршрут.',
+    take:'Организуем встречу, размещение, осмотры объектов и обратный трансфер. Вы участвуете в показах вместе с нами.',
+    side:'<h4><a href="#tour">Тур на 3 ночи '+'@@CHEV@@'+'</a></h4><p>При покупке проживание и трансфер для покупателя бесплатны, иначе их оплачивает клиент. <b>Условия для групп согласуем отдельно.</b></p>',
+    draft:'Здравствуйте! Хочу обсудить тур по недвижимости. Даты — … Количество участников — … Запросы покупателей — …' }
+];
+var hwUser = { chose:false, sel:-1 };   /* выбор пользователя сохраняется при смене ширины */
+
 function vHow(){
+  hwUser = { chose:false, sel:-1 };
+  var cards = HW.map(function(h, i){
+    return '<button type="button" class="hw-card" id="hw-c'+i+'" data-i="'+i+'" aria-expanded="false" aria-controls="hw-panel">'
+      + '<span class="hw-ph"><img src="'+h.img+'" alt="" width="1000" height="334" loading="lazy" style="object-position:'+h.pos+'"/></span>'
+      + '<span class="hw-tx"><span class="hw-ey">'+h.n+' · '+h.label+'</span><span class="hw-ti">'+h.cap+'</span></span>'
+      + '<span class="hw-chev">'+ico('chev')+'</span></button>';
+  }).join('');
+  var steps = ['Вы присылаете запрос.','Мы подбираем объекты и отправляем материалы.','Проводим показы. При первом показе закрепляем клиента за Вами.','Организуем бронирование.','Сопровождаем сделку.','Выплачиваем согласованную комиссию.'];
   return head('Как мы работаем')
-  + '<p class="lede">Работаем только через партнёров. Предоставляем Вам актуальные прайсы, презентации и материалы для рекламы.</p>'
-  + '<div class="panel">'
-  + info('pin','Вы работаете в Болгарии и приходите с клиентом','Подбираем объекты под запрос Вашего клиента, согласуем время и проводим показы вместе с Вами.')
-  + info('home','Вы направляете клиента в Болгарию без сопровождения','Встречаем Вашего клиента, организуем заселение, показы и обратный трансфер. Сообщаем Вам о результатах осмотров.')
-  + info('users','Вы приезжаете с покупателем или группой','Вместе составляем программу тура по недвижимости. Организуем встречу, размещение, показы и обратный трансфер.')
+  + '<p class="lede">Работаем только через партнёров. Выберите, как пройдут показы для Вашего клиента.</p>'
+  + '<div class="hw" id="hw">'
+  + '<div class="hw-list" id="hw-list">'+cards+'<section class="hw-panel" id="hw-panel" role="region" hidden></section></div>'
+  + '<div class="hw-g"><div><span class="gi">'+ico('shield')+'</span><span><b>Клиент закреплён за Вами</b><span class="t">Фиксируем это при первом показе</span></span></div>'
+  + '<div><span class="gi">'+ico('euro')+'</span><span><b>Гарантируем выплату комиссии</b><span class="t">Условия согласуем с Вами заранее</span></span></div></div>'
+  + '<div class="hw-acc"><button type="button" id="hw-acc-b" aria-expanded="false" aria-controls="hw-acc-p"><span class="gi">'+ico('route')+'</span>От запроса до выплаты комиссии<span class="pm" aria-hidden="true"></span></button>'
+  + '<div class="hw-acc-b" id="hw-acc-p" role="region" aria-labelledby="hw-acc-b" hidden><ol class="hw-steps">'+steps.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ol>'
+  + '<p class="hw-after">По запросу организуем ремонт, меблировку и управление недвижимостью. Все услуги адвоката оплачиваются отдельно.</p>'
+  + '<div class="hw-links"><a href="#commission">Комиссия '+ico('chev')+'</a><a href="#renovation">Ремонт и дизайн '+ico('chev')+'</a><a href="#management">Управление '+ico('chev')+'</a><a href="#lawyer">Услуги адвоката '+ico('chev')+'</a></div></div></div>'
   + '</div>'
-  + '<div class="strip">При первом осмотре закрепляем клиента за Вами. Организуем бронирование, сопровождаем сделку и гарантируем выплату согласованной комиссии. <b>Все услуги адвоката оплачиваются отдельно.</b></div>'
-  + '<div class="stack">'+btn('solid','#tour','Условия тура · 3 ночи','chev')
-  + '<div class="pair">'+btn('','#commission','Комиссия','chev')+btn('','#lawyer','Услуги адвоката','chev')+'</div></div>';
+  + '<dialog class="hw-dlg" id="hw-dlg" aria-labelledby="hw-dlg-t"><div class="hw-dh"><h3 id="hw-dlg-t">Связаться с командой</h3><button type="button" class="hw-x" id="hw-x" aria-label="Закрыть">'+ico('x')+'</button></div>'
+  + '<div class="hw-db"><span class="hw-topic" id="hw-topic"></span>'
+  + '<p class="hw-note">Заполните пропуски и выберите, кому и как написать. Сообщение не отправляется автоматически. Клиент закрепляется за Вами при первом показе, а не при отправке запроса.</p>'
+  + '<label class="sr" for="hw-draft">Текст сообщения</label><textarea id="hw-draft" rows="4"></textarea>'
+  + '<button type="button" class="hw-cp" id="hw-cp">Скопировать текст</button><span class="sr" id="hw-cpmsg" role="status" aria-live="polite"></span>'
+  + '<div class="hw-who" id="hw-who"></div></div></dialog>';
+}
+
+/* Подключение обработчиков раздела (вызывается после каждого показа раздела, старые элементы заменяются целиком) */
+var hwRO = null;
+function wireHow(){
+  if (hwRO){ hwRO.disconnect(); hwRO = null; }
+  var root = document.getElementById('hw'); if (!root) return;
+  var list = document.getElementById('hw-list'), panel = document.getElementById('hw-panel');
+  var cards = [].slice.call(root.querySelectorAll('.hw-card')), dlg = document.getElementById('hw-dlg');
+  var mobile = false, opener = null;
+
+  function curSel(){ return hwUser.chose ? hwUser.sel : (mobile ? -1 : 1); }
+  function render(scroll){
+    var i = curSel(), h = HW[i];
+    cards.forEach(function(c, k){ c.setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
+    if (!h){ panel.hidden = true; panel.removeAttribute('aria-labelledby'); list.appendChild(panel); return; }
+    var tourCls = h.id === 'show' ? '' : ' hw-t';
+    panel.className = 'hw-panel'+tourCls;
+    panel.setAttribute('aria-labelledby', 'hw-c'+i);
+    var cols = h.id === 'show'
+      ? '<div class="hw-cols"><div class="hw-col"><h4>До показа</h4><p>'+h.before+'</p></div><div class="hw-col"><h4>Что мы берём на себя</h4><p>'+h.take+'</p></div></div>'
+      : '<div class="hw-cols"><div class="hw-col"><h4>До показа</h4><p>'+h.before+'</p></div><div class="hw-col"><h4>Что мы берём на себя</h4><p>'+h.take+'</p></div></div>';
+    panel.innerHTML = '<div class="hw-main"><h3 class="hw-pt">'+h.title+'</h3>'+cols+'</div>'
+      + '<aside class="hw-side"><div>'+h.side.replace('@@CHEV@@', ico('chev'))+'</div><button type="button" class="btn sand" data-cta="'+i+'">'+h.cta+' '+ico('arrow')+'</button></aside>';
+    panel.hidden = false;
+    /* телефон: панель сразу под выбранной строкой; компьютер: под рядом карточек */
+    if (mobile) cards[i].after(panel); else list.appendChild(panel);
+    panel.querySelector('[data-cta]').addEventListener('click', function(e){ openDlg(i, e.currentTarget); });
+    if (scroll && mobile) requestAnimationFrame(function(){ cards[i].scrollIntoView({ block:'start' }); });
+  }
+  cards.forEach(function(c, k){
+    c.addEventListener('click', function(){
+      var cur = curSel();
+      hwUser = { chose:true, sel: cur === k ? -1 : k };
+      render(true);
+    });
+  });
+
+  /* ширина самого раздела: меньше 760 px — вид для телефона */
+  function applyWidth(w){
+    var m = w < 760;
+    if (m === mobile && root.dataset.init) return;
+    mobile = m; root.dataset.init = '1';
+    root.classList.toggle('hw-m', m);
+    render(false);
+  }
+  applyWidth(root.getBoundingClientRect().width);
+  if ('ResizeObserver' in window){ hwRO = new ResizeObserver(function(es){ applyWidth(es[0].contentRect.width); }); hwRO.observe(root); }
+
+  /* строка с этапами сделки */
+  var ab = document.getElementById('hw-acc-b'), ap = document.getElementById('hw-acc-p');
+  ab.addEventListener('click', function(){ var o = ap.hidden; ap.hidden = !o; ab.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+
+  /* окно «Связаться с командой» */
+  var draft = document.getElementById('hw-draft'), who = document.getElementById('hw-who');
+  function links(){
+    who.innerHTML = CONFIG.phones.map(function(c){
+      var wa = c.wa + '?text=' + encodeURIComponent(draft.value);
+      return '<div class="hw-p"><b>'+c.name+'</b><span class="ph">'+c.shown+'</span><div class="hw-pb">'
+        + '<a class="mb wa" href="'+wa+'" target="_blank" rel="noopener noreferrer" aria-label="Написать '+c.name+' в WhatsApp с этим текстом">'+ico('wa')+'<span>WhatsApp</span></a>'
+        + '<a class="mb vb" href="'+c.viber+'" aria-label="Открыть чат с '+c.name+' в Viber (текст скопируйте)">'+ico('vb')+'<span>Viber</span></a>'
+        + '<a class="mb call" href="tel:'+c.tel+'" aria-label="Позвонить: '+c.name+'">'+ico('phone')+'<span>Позвонить</span></a></div></div>';
+    }).join('');
+  }
+  function openDlg(i, btn){
+    opener = btn;
+    document.getElementById('hw-topic').textContent = 'Тема: '+HW[i].topic;
+    draft.value = HW[i].draft; document.getElementById('hw-cpmsg').textContent = ''; links();
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+    draft.focus();
+  }
+  function closeDlg(){ if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); if (opener){ opener.focus(); } }
+  draft.addEventListener('input', links);
+  document.getElementById('hw-x').addEventListener('click', closeDlg);
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) closeDlg(); });
+  dlg.addEventListener('close', function(){ if (opener) opener.focus(); });
+  document.getElementById('hw-cp').addEventListener('click', function(){
+    var msg = document.getElementById('hw-cpmsg');
+    function ok(){ msg.textContent = 'Текст скопирован'; }
+    function fb(){ draft.focus(); draft.select(); try { document.execCommand('copy') ? ok() : (msg.textContent = 'Выделите текст и скопируйте вручную'); } catch(e){ msg.textContent = 'Выделите текст и скопируйте вручную'; } }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(draft.value).then(ok, fb); else fb();
+  });
 }
 
 function vTour(){
@@ -858,6 +1075,7 @@ function render(){
 function wire(){
   document.querySelectorAll('[data-price]').forEach(function(a){ a.href = CONFIG.priceAll; });
   wireShowButtons();
+  wireHow();
   var mb = document.getElementById('moreBtn');
   if (mb) mb.addEventListener('click', function(){
     var cards = document.getElementById('cards'), open = !cards.classList.contains('open');
