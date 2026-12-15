@@ -217,16 +217,16 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
 .cgroup-t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:22px 2px 8px}
 
 /* кнопки мессенджеров */
-.mrow{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.mrow{flex:1 1 100%;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:2px}
 .mb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:0;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--text);text-decoration:none;cursor:pointer}
 .mb svg.i{width:20px;height:20px}
-.mb.wa svg.i{color:#1F8A4C}.mb.vb svg.i{color:#6A55E8}.mb.tg svg.i{color:#1D8FC4}
+.mb.wa svg.i{color:#1F8A4C}.mb.vb svg.i{color:#6A55E8}
 .mb:hover{border-color:var(--orange)}
 .mb.pending{opacity:.55;cursor:not-allowed;border-style:dashed}
 .mb.pending:hover{border-color:var(--line)}
 .mb.sm{min-height:34px;width:34px;padding:0;border-radius:9px;border:0;background:#ffffff1c}
 .mb.sm svg.i{width:18px;height:18px}
-.mb.sm.wa svg.i{color:#4FD18B}.mb.sm.vb svg.i{color:#A396FF}.mb.sm.tg svg.i{color:#5CC3F2}
+.mb.sm.wa svg.i{color:#4FD18B}.mb.sm.vb svg.i{color:#A396FF}
 .mb.sm:hover{background:#ffffff33}
 .mb.sm.pending{border:0;background:#ffffff0d}
 .who-sel{border:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px;min-width:0}
@@ -373,7 +373,6 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 4h2.7l1.4 3.8-1.8 1.2a10.5 10.5 0 0 0 5.1 5.1l1.2-1.8 3.8 1.4v2.7a1.9 1.9 0 0 1-2 1.9A13.5 13.5 0 0 1 4.7 6a1.9 1.9 0 0 1 1.9-2z"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4.1A8.5 8.5 0 1 1 8.2 19z"/><path d="M9.2 8.2c-.4 2.9 2.6 6 5.6 6.2l1.3-1.5-2-1-.9.9c-.9-.3-2-1.4-2.3-2.3l.9-.9-1-2z"/></symbol>
     <symbol id="i-vb" viewBox="0 0 24 24"><path d="M5 7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-3l-3.2 3.6V16H8a3 3 0 0 1-3-3z"/><path d="M9.4 8c0 2.4 2.2 4.4 4.6 4.4l1.1-1.1-1.7-1-.7.7c-.6-.2-1.3-.9-1.5-1.5l.7-.7-1-1.7z"/></symbol>
-    <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4.2L3.4 11l5.9 2.2L11.4 20l3-3.9 4.6 3.4z"/><path d="M9.3 13.2L21 4.2"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
   </defs>
@@ -434,12 +433,12 @@ var CONFIG = {
   email: 'optimusbg@mail.ru',
   mailSubject: 'Подбор недвижимости для клиента партнёра',
   mailBody: 'Бюджет: \nЛокация: \nДаты приезда: \n',
-  /* Мессенджеры кураторов. Telegram: впишите ссылку вида 'https://t.me/username', пока пусто — кнопка неактивна. */
+  /* Мессенджеры кураторов (WhatsApp и Viber) */
   phones: [
     { name: 'Александр', shown: '+359 87 769 25 46', tel: '+359877692546',
-      wa: 'https://wa.me/359877692546', viber: 'viber://chat?number=%2B359877692546', tg: '' },
+      wa: 'https://wa.me/359877692546', viber: 'viber://chat?number=%2B359877692546' },
     { name: 'Василий',   shown: '+359 89 517 66 85', tel: '+359895176685',
-      wa: 'https://wa.me/359895176685', viber: 'viber://chat?number=%2B359895176685', tg: '' }
+      wa: 'https://wa.me/359895176685', viber: 'viber://chat?number=%2B359895176685' }
   ],
   /* «Согласовать показ»: кому по умолчанию пишут кнопки (номер в списке phones, 0 = Александр) */
   showRequestPerson: 0,
@@ -510,8 +509,8 @@ function btn(cls, href, label, icon, ext){
   return '<a class="btn '+cls+'" href="'+href+'"'+(ext?EXT:'')+'>'+label+(icon?' '+ico(icon):'')+'</a>';
 }
 function head(title, tools){ return '<div class="vhead"><h1>'+title+'</h1>'+(tools?'<div class="tools">'+tools+'</div>':'')+'</div>'; }
-var MSG = { wa:{ name:'WhatsApp', icon:'wa', cls:'wa' }, viber:{ name:'Viber', icon:'vb', cls:'vb' }, tg:{ name:'Telegram', icon:'tg', cls:'tg' } };
-/* Кнопка перехода в чат. Пустая ссылка (Telegram-заглушка) рисуется неактивной, без битого адреса. */
+var MSG = { wa:{ name:'WhatsApp', icon:'wa', cls:'wa' }, viber:{ name:'Viber', icon:'vb', cls:'vb' } };
+/* Кнопка перехода в чат. Пустая ссылка рисуется неактивной, без битого адреса. */
 function msgBtn(kind, c, small){
   var m = MSG[kind], url = c[kind], label = 'Написать '+c.name+' в '+m.name;
   var cls = 'mb '+m.cls+(small?' sm':'');
@@ -693,7 +692,7 @@ function vContacts(args){
   var people = CONFIG.phones.map(function(c){
     return '<div class="pcard"><span class="av" aria-hidden="true">'+c.name.charAt(0)+'</span><div class="who"><span class="pn">'+c.name+'</span><a class="pp" href="tel:'+c.tel+'" aria-label="Позвонить: '+c.name+' '+c.shown+'">'+c.shown+'</a><span class="pr">Осмотры и подбор объектов</span></div>'
       + '<a class="btn sand" href="tel:'+c.tel+'" aria-label="Позвонить: '+c.name+'">Позвонить '+ico('phone')+'</a>'
-      + '<div class="mrow" role="group" aria-label="Написать в мессенджер: '+c.name+'">'+msgBtn('wa',c)+msgBtn('viber',c)+msgBtn('tg',c)+'</div></div>';
+      + '<div class="mrow" role="group" aria-label="Написать в мессенджер: '+c.name+'">'+msgBtn('wa',c)+msgBtn('viber',c)+'</div></div>';
   }).join('');
   var sel = CONFIG.phones.map(function(c, i){
     return '<label><input type="radio" name="curator" value="'+i+'"'+(i===CONFIG.showRequestPerson?' checked':'')+'/><span>'+c.name+'</span></label>';
@@ -701,7 +700,7 @@ function vContacts(args){
   return head('Связь с командой')
   + '<section class="dark">'+(tl?'<div class="topic">Тема: '+esc(tl)+'</div>':'')+'<h2>Согласовать показ</h2><p>Сообщите нам бюджет, пожелания покупателя и удобные даты приезда. Подберём предложения и организуем осмотры.</p>'
   + '<fieldset class="who-sel"><legend class="sr">Кому написать</legend><span class="who-t" aria-hidden="true">Кому написать:</span>'+sel+'</fieldset>'
-  + '<div class="show-btns"><a class="btn sand" id="waBtn" href="#" '+EXT.trim()+'>Написать в WhatsApp '+ico('wa')+'</a><a class="btn" id="tgBtn" href="#" '+EXT.trim()+'>Написать в Telegram '+ico('tg')+'</a></div></section>'
+  + '<div class="show-btns"><a class="btn sand" id="waBtn" href="#" '+EXT.trim()+'>Написать в WhatsApp '+ico('wa')+'</a><a class="btn" id="vbBtn" href="#">Написать в Viber '+ico('vb')+'</a></div></section>'
   + '<div class="cgroup-t">Позвонить и написать в мессенджер</div><div class="people">'+people+'</div>'
   + '<div class="cgroup-t" style="margin-top:6px">Почта</div>'
   + '<div class="mcard"><span class="av" aria-hidden="true">'+ico('chat')+'</span><div class="who"><span class="pn">Почта</span><a class="pp" href="mailto:'+CONFIG.email+'" aria-label="Написать на '+CONFIG.email+'">'+CONFIG.email+'</a></div>'
@@ -714,18 +713,18 @@ function vContacts(args){
   + '</div><span class="sr" id="copyMsg" role="status" aria-live="polite"></span>';
 }
 
-/* Кнопки «Написать в WhatsApp / Telegram» в блоке «Согласовать показ»: адреса зависят от выбранного куратора и темы */
+/* Кнопки «Написать в WhatsApp / Viber» в блоке «Согласовать показ»: адреса зависят от выбранного куратора и темы */
 function wireShowButtons(){
-  var wa = document.getElementById('waBtn'), tg = document.getElementById('tgBtn');
-  if (!wa || !tg) return;
+  var wa = document.getElementById('waBtn'), vb = document.getElementById('vbBtn');
+  if (!wa || !vb) return;
   var args = parse().args, tl = topicLabel(args);
   function apply(){
     var r = document.querySelector('input[name="curator"]:checked'), c = CONFIG.phones[r ? +r.value : CONFIG.showRequestPerson] || CONFIG.phones[0];
     var text = CONFIG.showRequestText + (tl ? tl+'. ' : 'Хочу согласовать показ. ') + '\n' + CONFIG.showRequestBody;
     wa.href = c.wa + '?text=' + encodeURIComponent(text);
     wa.setAttribute('aria-label', 'Написать '+c.name+' в WhatsApp');
-    if (c.tg){ tg.href = c.tg; tg.removeAttribute('aria-disabled'); tg.classList.remove('pending'); tg.removeAttribute('title'); }
-    else { tg.removeAttribute('href'); tg.setAttribute('aria-disabled','true'); tg.classList.add('pending'); tg.title = 'Telegram: ссылка будет добавлена'; }
+    vb.href = c.viber;
+    vb.setAttribute('aria-label', 'Написать '+c.name+' в Viber');
   }
   document.querySelectorAll('input[name="curator"]').forEach(function(i){ i.addEventListener('change', apply); });
   apply();
@@ -776,7 +775,7 @@ function parse(){
 function buildSideFoot(){
   document.getElementById('sideFoot').innerHTML = '<div class="sf-t">'+ico('phone')+'Связь с командой</div>'
     + CONFIG.phones.map(function(c){
-      return '<div class="sf-p"><div class="sf-r1"><b>'+c.name+'</b><span class="sf-ic" role="group" aria-label="Написать в мессенджер: '+c.name+'">'+msgBtn('wa',c,true)+msgBtn('viber',c,true)+msgBtn('tg',c,true)+'</span></div>'
+      return '<div class="sf-p"><div class="sf-r1"><b>'+c.name+'</b><span class="sf-ic" role="group" aria-label="Написать в мессенджер: '+c.name+'">'+msgBtn('wa',c,true)+msgBtn('viber',c,true)+'</span></div>'
         + '<a class="sf-ph" href="tel:'+c.tel+'" aria-label="Позвонить: '+c.name+' '+c.shown+'">'+c.shown+'</a></div>';
     }).join('')
     + '<a class="sf-m" href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>';
