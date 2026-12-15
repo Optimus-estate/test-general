@@ -69,10 +69,12 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .side-foot{padding:10px 16px 14px;border-top:1px solid #ffffff1f}
 .sf-t{display:flex;align-items:center;gap:8px;margin:0 6px 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#FFB26B}
 .sf-t svg.i{width:16px;height:16px}
-.sf-p{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;background:#ffffff12;color:#fff;margin-bottom:6px}
-.sf-p:hover{background:#ffffff22}
-.sf-p b{font-size:14px}
-.sf-p span{font-size:14px;font-weight:700;color:#FFB26B;white-space:nowrap}
+.sf-p{display:block;padding:6px 8px 4px 12px;border-radius:12px;background:#ffffff12;color:#fff;margin-bottom:6px}
+.sf-r1{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sf-r1 b{font-size:14px}
+.sf-ic{display:flex;gap:4px}
+.sf-ph{display:inline-flex;align-items:center;min-height:32px;font-size:15px;font-weight:700;color:#FFB26B;text-decoration:none;white-space:nowrap}
+.sf-ph:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .sf-m{display:block;margin:4px 8px 0;font-size:13px;color:#CFC2B6;min-height:32px;line-height:32px}
 .sf-m:hover{color:#fff}
 
@@ -214,13 +216,54 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
 .mcard .acts{display:flex;gap:10px;flex-wrap:wrap}
 .cgroup-t{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted);margin:22px 2px 8px}
 
+/* кнопки мессенджеров */
+.mrow{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}
+.mb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:0;padding:0 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--text);text-decoration:none;cursor:pointer}
+.mb svg.i{width:20px;height:20px}
+.mb.wa svg.i{color:#1F8A4C}.mb.vb svg.i{color:#6A55E8}.mb.tg svg.i{color:#1D8FC4}
+.mb:hover{border-color:var(--orange)}
+.mb.pending{opacity:.55;cursor:not-allowed;border-style:dashed}
+.mb.pending:hover{border-color:var(--line)}
+.mb.sm{min-height:34px;width:34px;padding:0;border-radius:9px;border:0;background:#ffffff1c}
+.mb.sm svg.i{width:18px;height:18px}
+.mb.sm.wa svg.i{color:#4FD18B}.mb.sm.vb svg.i{color:#A396FF}.mb.sm.tg svg.i{color:#5CC3F2}
+.mb.sm:hover{background:#ffffff33}
+.mb.sm.pending{border:0;background:#ffffff0d}
+.who-sel{border:0;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:16px;min-width:0}
+.who-t{font-size:14px;color:#EADFD3;margin-right:4px}
+.who-sel label{position:relative;cursor:pointer}
+.who-sel input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.who-sel label span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid #ffffff44;font-size:15px;font-weight:700;color:#fff}
+.who-sel input:checked+span{background:#ffffff22;border-color:#FFB26B}
+.who-sel input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.show-btns{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:14px}
+.show-btns .btn{margin-top:0}
+.gloss .btn[aria-disabled="true"],.gloss .btn.pending{opacity:.55;cursor:not-allowed;pointer-events:none}
+.burger,.side-x,.scrim{display:none}
+.noscroll{overflow:hidden}
+
 /* ═══ Шапка и нижнее меню (телефон и планшет) ═══ */
 .mhead{display:none}
 .bnav{display:none}
 
 @media (max-width:1024px){
-  .side,.topbar{display:none}
+  .topbar{display:none}
   .shell{margin-left:0}
+  /* боковое меню превращается в выезжающую шторку */
+  .side{width:min(86vw,320px);transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;z-index:90}
+  .side.open{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s;box-shadow:12px 0 40px #0006}
+  .scrim{display:block;position:fixed;inset:0;background:#1c191799;z-index:85;opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s linear .2s}
+  .scrim.on{opacity:1;visibility:visible;transition:opacity .2s}
+  .side-x{display:inline-flex;align-items:center;justify-content:center;position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:12px;color:#fff;background:#ffffff1c}
+  .side-x:hover{background:#ffffff33}
+  .side-x svg.i{width:22px;height:22px}
+  .burger{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--text)}
+  .burger svg.i{width:22px;height:22px}
+  .mb.sm{width:44px;min-height:44px}
+  .sf-ph{min-height:40px}
+  .side-logo{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px;text-align:left;padding:12px 64px 8px 16px}
+  .side-logo img{width:70px}
+  .side-cap{margin-top:0;white-space:normal;font-size:12px;line-height:1.3}
   .mhead{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;background:var(--bg);padding:8px 16px;padding-top:calc(8px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
   .mlogo{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:44px}
   .mlogo img{width:58px;height:auto;flex-shrink:0}
@@ -253,7 +296,9 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
   .mc-top .tx{flex:1;min-width:0}
   .mc-top .nm{font-size:17px;font-weight:700;line-height:1.25}
   .mc-top .lc{font-size:14px;color:var(--muted)}
-  .mc-bot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding-bottom:2px}
+  .mc-top .chip{margin-top:6px}
+  .mc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding-bottom:4px}
+  .mc-btns .btn{min-height:48px;padding:0 10px}
   .cards .extra{display:none}
   .cards.open .extra{display:block}
   .m-ask{display:block;margin-top:16px}
@@ -264,7 +309,8 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
   .m-only{display:initial}
   .pair{grid-template-columns:1fr 1fr}
   .vhead .tools .btn{min-height:44px}
-  .people{grid-template-columns:1fr}
+  .people{grid-template-columns:minmax(0,1fr)}
+  .show-btns{grid-template-columns:1fr}
   .pcard .btn,.mcard .acts,.mcard .acts .btn{width:100%}
   .pcard .btn{flex:1 1 100%}
 }
@@ -277,6 +323,9 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
   .m-ask{display:none}
 }
 @media (max-width:420px){
+  .mrow{gap:6px}
+  .mb{gap:6px;padding:0 6px;font-size:13px}
+  .mb svg.i{width:18px;height:18px}
   .mhead{gap:8px;padding-left:12px;padding-right:12px}
   .mlogo{gap:8px}
   .mlogo img{width:54px}
@@ -287,7 +336,13 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
   .panel{padding:6px 16px}
   .pair{grid-template-columns:1fr}
 }
+@media (max-width:360px){
+  .pcard .av{display:none}
+  .pcard .pp{font-size:20px;white-space:nowrap}
+  .mcard .av{display:none}
+}
 @media (max-width:340px){
+  .mlogo span{display:none}
   .mlogo span{font-size:11px;max-width:80px}
   .mlogo img{width:36px}
   .bnav a{font-size:12px;padding:4px 0}
@@ -316,11 +371,17 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.4 5.3 3.4 8.5S14.4 18 12 20.5C9.6 18 8.6 15.2 8.6 12S9.6 6 12 3.5z"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 4h2.7l1.4 3.8-1.8 1.2a10.5 10.5 0 0 0 5.1 5.1l1.2-1.8 3.8 1.4v2.7a1.9 1.9 0 0 1-2 1.9A13.5 13.5 0 0 1 4.7 6a1.9 1.9 0 0 1 1.9-2z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4.1A8.5 8.5 0 1 1 8.2 19z"/><path d="M9.2 8.2c-.4 2.9 2.6 6 5.6 6.2l1.3-1.5-2-1-.9.9c-.9-.3-2-1.4-2.3-2.3l.9-.9-1-2z"/></symbol>
+    <symbol id="i-vb" viewBox="0 0 24 24"><path d="M5 7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-3l-3.2 3.6V16H8a3 3 0 0 1-3-3z"/><path d="M9.4 8c0 2.4 2.2 4.4 4.6 4.4l1.1-1.1-1.7-1-.7.7c-.6-.2-1.3-.9-1.5-1.5l.7-.7-1-1.7z"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4.2L3.4 11l5.9 2.2L11.4 20l3-3.9 4.6 3.4z"/><path d="M9.3 13.2L21 4.2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
   </defs>
 </svg>
 
-<aside class="side" id="side">
+<div class="scrim" id="scrim"></div>
+<aside class="side" id="side" aria-label="Меню">
+  <button type="button" class="side-x" id="sideX" aria-label="Закрыть меню"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
   <a class="side-logo" href="#objects" aria-label="Optimus Estate, инвестиционная компания — открыть каталог объектов">
     <img src="img/optimus-white.png" alt="" width="150" height="152"/>
     <span class="side-cap">Инвестиционная компания</span>
@@ -331,6 +392,7 @@ a.row:hover .tt{text-decoration:underline;text-underline-offset:3px}
 
 <div class="shell">
   <header class="mhead">
+    <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="side"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <a class="mlogo" href="#objects" aria-label="Optimus Estate — открыть каталог объектов"><img src="img/optimus-black.png" alt="" width="46" height="47"/><span>Инвестиционная компания</span></a>
     <a class="btn solid" data-price href="#" target="_blank" rel="noopener noreferrer" aria-label="Общий прайс (откроется в новой вкладке)">Общий прайс <svg class="i" aria-hidden="true"><use href="#i-doc"/></svg></a>
   </header>
@@ -372,10 +434,17 @@ var CONFIG = {
   email: 'optimusbg@mail.ru',
   mailSubject: 'Подбор недвижимости для клиента партнёра',
   mailBody: 'Бюджет: \nЛокация: \nДаты приезда: \n',
+  /* Мессенджеры кураторов. Telegram: впишите ссылку вида 'https://t.me/username', пока пусто — кнопка неактивна. */
   phones: [
-    { name: 'Александр', shown: '+359 87 769 25 46', tel: '+359877692546' },
-    { name: 'Василий',   shown: '+359 89 517 66 85', tel: '+359895176685' }
+    { name: 'Александр', shown: '+359 87 769 25 46', tel: '+359877692546',
+      wa: 'https://wa.me/359877692546', viber: 'viber://chat?number=%2B359877692546', tg: '' },
+    { name: 'Василий',   shown: '+359 89 517 66 85', tel: '+359895176685',
+      wa: 'https://wa.me/359895176685', viber: 'viber://chat?number=%2B359895176685', tg: '' }
   ],
+  /* «Согласовать показ»: кому по умолчанию пишут кнопки (номер в списке phones, 0 = Александр) */
+  showRequestPerson: 0,
+  showRequestText: 'Здравствуйте! ',
+  showRequestBody: 'Клиент: \nБюджет: \nЛокация: \nДаты приезда: \n',
   site: 'https://bolgarskidom.com',
   instagram: 'https://www.instagram.com/optimus.estate/',
   video: 'https://youtu.be/vjC142aE-5o',
@@ -441,6 +510,16 @@ function btn(cls, href, label, icon, ext){
   return '<a class="btn '+cls+'" href="'+href+'"'+(ext?EXT:'')+'>'+label+(icon?' '+ico(icon):'')+'</a>';
 }
 function head(title, tools){ return '<div class="vhead"><h1>'+title+'</h1>'+(tools?'<div class="tools">'+tools+'</div>':'')+'</div>'; }
+var MSG = { wa:{ name:'WhatsApp', icon:'wa', cls:'wa' }, viber:{ name:'Viber', icon:'vb', cls:'vb' }, tg:{ name:'Telegram', icon:'tg', cls:'tg' } };
+/* Кнопка перехода в чат. Пустая ссылка (Telegram-заглушка) рисуется неактивной, без битого адреса. */
+function msgBtn(kind, c, small){
+  var m = MSG[kind], url = c[kind], label = 'Написать '+c.name+' в '+m.name;
+  var cls = 'mb '+m.cls+(small?' sm':'');
+  var inner = ico(m.icon)+(small?'':'<span>'+m.name+'</span>');
+  if (!url) return '<span class="'+cls+' pending" role="link" aria-disabled="true" title="'+m.name+': ссылка будет добавлена" aria-label="'+label+' (ссылка пока не добавлена)">'+inner+'</span>';
+  var ext = kind === 'viber' ? '' : EXT;
+  return '<a class="'+cls+'" href="'+url+'"'+ext+' aria-label="'+label+'" title="'+label+'">'+inner+'</a>';
+}
 function allServicesBtn(){ return btn('block back', '#services', 'Все услуги', 'grid'); }
 
 /* ════════════════════════════════════════════════════════════
@@ -459,8 +538,11 @@ function vObjects(){
   var open = getMore();
   var cards = PROJECTS.map(function(p, i){
     var link = '#project/'+p.id;
-    return '<article class="mc'+(i>2?' extra':'')+'"><a class="mc-top" href="'+link+'" aria-label="'+esc(p.name+', '+p.loc+'. Открыть карточку')+'"><img src="'+p.img+'" alt="" width="96" height="66" loading="lazy"/><span class="tx"><span class="nm" style="display:block">'+p.name+'</span><span class="lc" style="display:block">'+p.loc+'</span></span>'+ico('chev')+'</a>'
-      + '<div class="mc-bot">'+chip(p,true)+'<a class="btn solid" href="'+p.price+'"'+EXT+' aria-label="Прайс: '+esc(p.name)+' (новая вкладка)">Прайс '+ico('ext')+'</a></div></article>';
+    var first = p.pres
+      ? '<a class="btn" href="'+p.pres+'"'+EXT+' aria-label="Презентация: '+esc(p.name)+' (новая вкладка)">Презентация '+ico('ext')+'</a>'
+      : '<a class="btn" href="'+link+'" aria-label="Подробнее: '+esc(p.name)+'">Подробнее '+ico('chev')+'</a>';
+    return '<article class="mc'+(i>2?' extra':'')+'"><a class="mc-top" href="'+link+'" aria-label="'+esc(p.name+', '+p.loc+'. Открыть карточку')+'"><img src="'+p.img+'" alt="" width="96" height="66" loading="lazy"/><span class="tx"><span class="nm" style="display:block">'+p.name+'</span><span class="lc" style="display:block">'+p.loc+'</span>'+chip(p,true)+'</span>'+ico('chev')+'</a>'
+      + '<div class="mc-btns">'+first+'<a class="btn solid" href="'+p.price+'"'+EXT+' aria-label="Прайс: '+esc(p.name)+' (новая вкладка)">Прайс '+ico('doc')+'</a></div></article>';
   }).join('');
   return ''
   + '<div class="m-intro"><div class="eyebrow">Только для партнёров</div><h1>Недвижимость на побережье Болгарии</h1><p>Наши объекты не публикуются на открытых площадках (alo.bg и др.) — это право остаётся за Вами. <b>Клиент закрепляется за Вами при первом осмотре.</b></p></div>'
@@ -610,13 +692,18 @@ function vContacts(args){
   var mail = 'mailto:'+CONFIG.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(CONFIG.mailBody);
   var people = CONFIG.phones.map(function(c){
     return '<div class="pcard"><span class="av" aria-hidden="true">'+c.name.charAt(0)+'</span><div class="who"><span class="pn">'+c.name+'</span><a class="pp" href="tel:'+c.tel+'" aria-label="Позвонить: '+c.name+' '+c.shown+'">'+c.shown+'</a><span class="pr">Осмотры и подбор объектов</span></div>'
-      + '<a class="btn sand" href="tel:'+c.tel+'" aria-label="Позвонить: '+c.name+'">Позвонить '+ico('phone')+'</a></div>';
+      + '<a class="btn sand" href="tel:'+c.tel+'" aria-label="Позвонить: '+c.name+'">Позвонить '+ico('phone')+'</a>'
+      + '<div class="mrow" role="group" aria-label="Написать в мессенджер: '+c.name+'">'+msgBtn('wa',c)+msgBtn('viber',c)+msgBtn('tg',c)+'</div></div>';
+  }).join('');
+  var sel = CONFIG.phones.map(function(c, i){
+    return '<label><input type="radio" name="curator" value="'+i+'"'+(i===CONFIG.showRequestPerson?' checked':'')+'/><span>'+c.name+'</span></label>';
   }).join('');
   return head('Связь с командой')
   + '<section class="dark">'+(tl?'<div class="topic">Тема: '+esc(tl)+'</div>':'')+'<h2>Согласовать показ</h2><p>Сообщите нам бюджет, пожелания покупателя и удобные даты приезда. Подберём предложения и организуем осмотры.</p>'
-  + '<a class="btn sand block" id="mailBtn" href="'+mail+'">Написать по email '+ico('chev')+'</a></section>'
-  + '<div class="cgroup-t">Позвонить</div><div class="people">'+people+'</div>'
-  + '<div class="cgroup-t" style="margin-top:6px">Написать</div>'
+  + '<fieldset class="who-sel"><legend class="sr">Кому написать</legend><span class="who-t" aria-hidden="true">Кому написать:</span>'+sel+'</fieldset>'
+  + '<div class="show-btns"><a class="btn sand" id="waBtn" href="#" '+EXT.trim()+'>Написать в WhatsApp '+ico('wa')+'</a><a class="btn" id="tgBtn" href="#" '+EXT.trim()+'>Написать в Telegram '+ico('tg')+'</a></div></section>'
+  + '<div class="cgroup-t">Позвонить и написать в мессенджер</div><div class="people">'+people+'</div>'
+  + '<div class="cgroup-t" style="margin-top:6px">Почта</div>'
   + '<div class="mcard"><span class="av" aria-hidden="true">'+ico('chat')+'</span><div class="who"><span class="pn">Почта</span><a class="pp" href="mailto:'+CONFIG.email+'" aria-label="Написать на '+CONFIG.email+'">'+CONFIG.email+'</a></div>'
   + '<div class="acts"><a class="btn solid" href="'+mail+'">Написать '+ico('chat')+'</a><button type="button" class="btn" id="copyBtn" aria-label="Скопировать адрес почты">Копировать '+ico('copy')+'</button></div></div>'
   + '<div class="cgroup-t">Ещё</div>'
@@ -625,6 +712,23 @@ function vContacts(args){
   + row(CONFIG.instagram,'grid','@optimus.estate','',{ext:true,label:'Instagram Optimus Estate (новая вкладка)'})
   + row(CONFIG.video,'ext','Видео о компании','',{ext:true,label:'Видео о компании (новая вкладка)'})
   + '</div><span class="sr" id="copyMsg" role="status" aria-live="polite"></span>';
+}
+
+/* Кнопки «Написать в WhatsApp / Telegram» в блоке «Согласовать показ»: адреса зависят от выбранного куратора и темы */
+function wireShowButtons(){
+  var wa = document.getElementById('waBtn'), tg = document.getElementById('tgBtn');
+  if (!wa || !tg) return;
+  var args = parse().args, tl = topicLabel(args);
+  function apply(){
+    var r = document.querySelector('input[name="curator"]:checked'), c = CONFIG.phones[r ? +r.value : CONFIG.showRequestPerson] || CONFIG.phones[0];
+    var text = CONFIG.showRequestText + (tl ? tl+'. ' : 'Хочу согласовать показ. ') + '\n' + CONFIG.showRequestBody;
+    wa.href = c.wa + '?text=' + encodeURIComponent(text);
+    wa.setAttribute('aria-label', 'Написать '+c.name+' в WhatsApp');
+    if (c.tg){ tg.href = c.tg; tg.removeAttribute('aria-disabled'); tg.classList.remove('pending'); tg.removeAttribute('title'); }
+    else { tg.removeAttribute('href'); tg.setAttribute('aria-disabled','true'); tg.classList.add('pending'); tg.title = 'Telegram: ссылка будет добавлена'; }
+  }
+  document.querySelectorAll('input[name="curator"]').forEach(function(i){ i.addEventListener('change', apply); });
+  apply();
 }
 
 function vMore(){
@@ -671,7 +775,10 @@ function parse(){
 
 function buildSideFoot(){
   document.getElementById('sideFoot').innerHTML = '<div class="sf-t">'+ico('phone')+'Связь с командой</div>'
-    + CONFIG.phones.map(function(c){ return '<a class="sf-p" href="tel:'+c.tel+'" aria-label="Позвонить: '+c.name+' '+c.shown+'"><b>'+c.name+'</b><span>'+c.shown+'</span></a>'; }).join('')
+    + CONFIG.phones.map(function(c){
+      return '<div class="sf-p"><div class="sf-r1"><b>'+c.name+'</b><span class="sf-ic" role="group" aria-label="Написать в мессенджер: '+c.name+'">'+msgBtn('wa',c,true)+msgBtn('viber',c,true)+msgBtn('tg',c,true)+'</span></div>'
+        + '<a class="sf-ph" href="tel:'+c.tel+'" aria-label="Позвонить: '+c.name+' '+c.shown+'">'+c.shown+'</a></div>';
+    }).join('')
     + '<a class="sf-m" href="mailto:'+CONFIG.email+'">'+CONFIG.email+'</a>';
 }
 function buildSide(route){
@@ -707,6 +814,7 @@ function render(){
   if (cur) scrollMem[cur.key] = window.scrollY;
   var view = document.getElementById('view');
   view.innerHTML = VIEWS[route.name](route.args);
+  closeDrawer(false);
   buildSide(route); buildSideFoot(); buildBottom(route); buildCrumbs(route);
   var h1 = view.querySelector('h1');
   var tt = route.name === 'project' ? ((byId(route.args[0])||{}).name) : (route.name === 'objects' ? 'Недвижимость на побережье Болгарии' : TITLES[route.name]);
@@ -721,6 +829,7 @@ function render(){
 }
 function wire(){
   document.querySelectorAll('[data-price]').forEach(function(a){ a.href = CONFIG.priceAll; });
+  wireShowButtons();
   var mb = document.getElementById('moreBtn');
   if (mb) mb.addEventListener('click', function(){
     var cards = document.getElementById('cards'), open = !cards.classList.contains('open');
@@ -746,7 +855,26 @@ document.addEventListener('click', function(e){
   var l = document.getElementById('lang');
   if (l && !l.contains(e.target)) l.removeAttribute('open');
 });
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ var l = document.getElementById('lang'); if (l) l.removeAttribute('open'); } });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape'){ var l = document.getElementById('lang'); if (l) l.removeAttribute('open'); closeDrawer(true); } });
+
+/* ─── Шторка бокового меню на телефоне ─── */
+var drawer = { side:document.getElementById('side'), scrim:document.getElementById('scrim'), btn:document.getElementById('burger') };
+function openDrawer(){
+  drawer.side.classList.add('open'); drawer.scrim.classList.add('on'); drawer.btn.setAttribute('aria-expanded','true');
+  document.body.classList.add('noscroll');
+  setTimeout(function(){ document.getElementById('sideX').focus(); }, 30);
+}
+function closeDrawer(returnFocus){
+  if (!drawer.side.classList.contains('open')) return;
+  drawer.side.classList.remove('open'); drawer.scrim.classList.remove('on'); drawer.btn.setAttribute('aria-expanded','false');
+  document.body.classList.remove('noscroll');
+  if (returnFocus) drawer.btn.focus();
+}
+drawer.btn.addEventListener('click', openDrawer);
+drawer.scrim.addEventListener('click', function(){ closeDrawer(true); });
+document.getElementById('sideX').addEventListener('click', function(){ closeDrawer(true); });
+drawer.side.addEventListener('click', function(e){ if (e.target.closest('a[href]')) closeDrawer(false); });
+window.matchMedia('(min-width:1025px)').addEventListener('change', function(e){ if (e.matches) closeDrawer(false); });
 render();
 </script>
 </body>
