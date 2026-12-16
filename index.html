@@ -772,7 +772,7 @@ function wireHow(){
   var cards = [].slice.call(root.querySelectorAll('.hw-card')), dlg = document.getElementById('hw-dlg');
   var mobile = false, opener = null;
 
-  function curSel(){ return hwUser.chose ? hwUser.sel : (mobile ? -1 : 1); }
+  function curSel(){ return hwUser.chose ? hwUser.sel : (mobile ? -1 : 0); }
   function render(scroll){
     var i = curSel(), h = HW[i];
     cards.forEach(function(c, k){ c.setAttribute('aria-expanded', k === i ? 'true' : 'false'); });
