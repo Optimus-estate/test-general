@@ -47,6 +47,7 @@ svg.i{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-
 .gloss .active,.gloss .btn.sand{color:#2a1306}
 .gloss .btn.outl{background:#fff;border:2px solid #F26B1D;color:#B74908;box-shadow:0 3px 0 #F26B1D55}
 .gloss .btn.outl::before{display:none}
+.gloss .btn.outl.sm{padding:0 12px}
 .gloss .btn.outl:active{box-shadow:0 1px 0 #F26B1D55}
 .gloss .btn.outl:hover{background:#FFF3E7}
 .gloss :is(.btn,.active){transition:transform 140ms,box-shadow 140ms}
@@ -667,9 +668,9 @@ function vObjects(){
   var rows = PROJECTS.map(function(p){
     var link = '#project/'+p.id;
     var m = p.pres
-      ? '<a class="btn sm" href="'+p.pres+'"'+EXT+' aria-label="Презентация: '+esc(p.name)+' (новая вкладка)">Презентация '+ico('ext')+'</a>'
-      : '<a class="btn sm" href="'+link+'" aria-label="Подробнее: '+esc(p.name)+'">Подробнее</a>';
-    m += '<a class="btn solid sm" href="'+p.price+'"'+EXT+' aria-label="Прайс: '+esc(p.name)+' (новая вкладка)">Прайс '+ico('doc')+'</a>';
+      ? '<a class="btn outl sm" href="'+p.pres+'"'+EXT+' aria-label="Презентация: '+esc(p.name)+' (новая вкладка)">Презентация '+ico('ext')+'</a>'
+      : '<a class="btn outl sm" href="'+link+'" aria-label="Подробнее: '+esc(p.name)+'">Подробнее</a>';
+    m += '<a class="btn sand sm" href="'+p.price+'"'+EXT+' aria-label="Прайс: '+esc(p.name)+' (новая вкладка)">Прайс '+ico('doc')+'</a>';
     return '<div class="tbl-r"><div class="pj"><a href="'+link+'" tabindex="-1" aria-hidden="true"><img src="'+p.img+'" alt="" width="118" height="66" loading="lazy"/></a><div><a class="nm" href="'+link+'">'+p.name+'</a><div class="lc">'+p.loc+'</div></div></div>'
       + '<div>'+chip(p,false)+'</div><div class="mat">'+m+'</div><a class="arrow" href="'+link+'" aria-label="Открыть карточку: '+esc(p.name)+'">'+ico('chev')+'</a></div>';
   }).join('');
@@ -677,33 +678,33 @@ function vObjects(){
   var cards = PROJECTS.map(function(p, i){
     var link = '#project/'+p.id;
     var first = p.pres
-      ? '<a class="btn" href="'+p.pres+'"'+EXT+' aria-label="Презентация: '+esc(p.name)+' (новая вкладка)">Презентация '+ico('ext')+'</a>'
-      : '<a class="btn" href="'+link+'" aria-label="Подробнее: '+esc(p.name)+'">Подробнее '+ico('chev')+'</a>';
+      ? '<a class="btn outl" href="'+p.pres+'"'+EXT+' aria-label="Презентация: '+esc(p.name)+' (новая вкладка)">Презентация '+ico('ext')+'</a>'
+      : '<a class="btn outl" href="'+link+'" aria-label="Подробнее: '+esc(p.name)+'">Подробнее '+ico('chev')+'</a>';
     return '<article class="mc'+(i>2?' extra':'')+'"><a class="mc-top" href="'+link+'" aria-label="'+esc(p.name+', '+p.loc+'. Открыть карточку')+'"><img src="'+p.img+'" alt="" width="96" height="66" loading="lazy"/><span class="tx"><span class="nm" style="display:block">'+p.name+'</span><span class="lc" style="display:block">'+p.loc+'</span>'+chip(p,true)+'</span>'+ico('chev')+'</a>'
-      + '<div class="mc-btns">'+first+'<a class="btn solid" href="'+p.price+'"'+EXT+' aria-label="Прайс: '+esc(p.name)+' (новая вкладка)">Прайс '+ico('doc')+'</a></div></article>';
+      + '<div class="mc-btns">'+first+'<a class="btn sand" href="'+p.price+'"'+EXT+' aria-label="Прайс: '+esc(p.name)+' (новая вкладка)">Прайс '+ico('doc')+'</a></div></article>';
   }).join('');
   return ''
   + '<div class="m-intro"><div class="eyebrow">Только для партнёров</div><h1>Недвижимость на побережье Болгарии</h1><p>Наши объекты не публикуются на открытых площадках (alo.bg и др.) — это право остаётся за Вами. <b>Клиент закрепляется за Вами при первом осмотре.</b></p></div>'
-  + '<div class="vhead cat"><h1>Недвижимость на побережье Болгарии</h1><div class="tools"><a class="btn solid" data-price href="'+CONFIG.priceAll+'"'+EXT+' aria-label="Общий прайс (новая вкладка)">Общий прайс '+ico('doc')+'</a></div></div>'
+  + '<div class="vhead cat"><h1>Недвижимость на побережье Болгарии</h1><div class="tools"><a class="btn sand" data-price href="'+CONFIG.priceAll+'"'+EXT+' aria-label="Общий прайс (новая вкладка)">Общий прайс '+ico('doc')+'</a></div></div>'
   + '<p class="intro">Наши объекты не публикуются на открытых площадках (alo.bg и др.) — это право остаётся за Вами. <b>Клиент закрепляется за Вами при первом осмотре.</b></p>'
   + '<div class="tbl" role="table" aria-label="Объекты"><div class="tbl-h" role="row"><span>Проект и локация</span><span>Комиссия партнёра</span><span>Материалы</span><span></span></div>'+rows+'</div>'
-  + '<div class="ask"><span class="t">'+ico('users')+'<span><b>Есть запрос от клиента?</b> Подберём объекты и организуем показы.</span></span>'+btn('solid','#contacts/show','Согласовать показ','chev')+'</div>'
+  + '<div class="ask"><span class="t">'+ico('users')+'<span><b>Есть запрос от клиента?</b> Подберём объекты и организуем показы.</span></span>'+btn('sand','#contacts/show','Согласовать показ','chev')+'</div>'
   + '<section class="m-list" aria-labelledby="mh"><div class="m-head"><h2 id="mh">Объекты</h2><button type="button" class="more-btn" id="moreBtn" aria-expanded="'+(open?'true':'false')+'" aria-controls="cards">'+(open?ico('back')+' Назад':'Ещё 3 '+ico('chev'))+'</button></div><div class="cards'+(open?' open':'')+'" id="cards">'+cards+'</div>'
-  + '<div class="m-ask">'+btn('solid block','#contacts/show','Согласовать показ','chat')+'</div></section>';
+  + '<div class="m-ask">'+btn('sand block','#contacts/show','Согласовать показ','chat')+'</div></section>';
 }
 
 function vProject(args){
   var p = byId(args[0]); if (!p) return vObjects();
-  var pres = p.pres ? '<a class="btn" href="'+p.pres+'"'+EXT+' aria-label="Презентация: '+esc(p.name)+' (новая вкладка)">Презентация '+ico('ext')+'</a>' : '';
+  var pres = p.pres ? '<a class="btn outl" href="'+p.pres+'"'+EXT+' aria-label="Презентация: '+esc(p.name)+' (новая вкладка)">Презентация '+ico('ext')+'</a>' : '';
   var list = row('#renovation','brush','Ремонт и дизайн','')
            + row('#management','home','Управление','')
            + (p.rental ? row('#rental','doc','Гарантированная аренда','') : '');
-  return head(p.name, '<a class="btn sm" href="#objects">Все объекты '+ico('grid')+'</a>')
+  return head(p.name, '<a class="btn outl sm" href="#objects">Все объекты '+ico('grid')+'</a>')
   + '<div class="pgrid"><section class="panel pinfo" aria-label="О проекте"><img src="'+p.img+'" alt="'+esc(p.alt)+'" width="1000" height="563"/>'
   + '<div class="loc">'+ico('pin')+p.loc+'</div><div class="ty">'+p.type+'</div>'
   + '<div class="kvs"><div class="kv"><span>Комиссия</span>'+chip(p,false)+'</div><div class="kv"><span>'+p.feeLabel+'</span><b>'+p.fee+'</b></div></div>'
   + '<ul class="bul">'+p.facts.map(function(f){ return '<li>'+f+'</li>'; }).join('')+'</ul>'
-  + '<div class="pbtn">'+pres+'<a class="btn solid" href="'+p.price+'"'+EXT+' aria-label="Прайс: '+esc(p.name)+' (новая вкладка)">Прайс '+ico('ext')+'</a></div>'
+  + '<div class="pbtn">'+pres+'<a class="btn sand" href="'+p.price+'"'+EXT+' aria-label="Прайс: '+esc(p.name)+' (новая вкладка)">Прайс '+ico('ext')+'</a></div>'
   + (p.ig ? '<a class="iglink" href="'+p.ig+'"'+EXT+'>Instagram проекта '+ico('ext')+'</a>' : '')
   + '</section><div class="pside"><section class="panel" aria-label="Для покупателя"><span class="eyebrow">Для покупателя</span>'+list+'</section>'
   + '<section class="dark"><h2>Организовать показ</h2><p>Сообщите нам даты приезда и пожелания покупателя. Встретим клиента и проведём осмотры.</p>'+btn('sand','#contacts/show/'+p.id,'Связаться с командой','chev')+'</section>'
@@ -864,7 +865,7 @@ function vCommission(){
   + '<section class="dark"><h2>Клиент остаётся за Вами</h2><p>Мы работаем только через партнёров. При первом осмотре закрепляем клиента за Вами и гарантируем выплату согласованной комиссии.</p></section>'
   + '<div class="panel pad" style="padding-bottom:10px"><h2 style="font-size:18px;margin-bottom:6px">Условия по проектам</h2>'+rows+'</div>'
   + '<p class="note">Уточните порядок расчёта, срок выплаты и условия бонусной программы у команды Optimus Estate.</p>'
-  + btn('solid block','#contacts/commission','Обсудить комиссию','chat');
+  + btn('sand block','#contacts/commission','Обсудить комиссию','chat');
 }
 
 function vServices(){
@@ -927,7 +928,7 @@ function vMaterials(){
   return head('Материалы')
   + '<section class="dark"><h2>Презентации проектов</h2><p>Здесь собраны ссылки на презентации. Перед пересылкой покупателю проверьте содержание и контакты в материалах.</p></section>'
   + '<div class="panel">'+rows+row('#prices','doc','Прайсы и наличие','')+'</div>'
-  + '<div style="margin-top:20px">'+btn('solid block','#contacts/photos','Запросить фото для рекламы','chat')+'</div>';
+  + '<div style="margin-top:20px">'+btn('sand block','#contacts/photos','Запросить фото для рекламы','chat')+'</div>';
 }
 
 function vPrices(){
